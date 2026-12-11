@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KÓLÀ Studio | Lagos &amp; Paris Contemporary Tailoring</title>
+  <meta name="description" content="Contemporary womenswear and menswear shaped between Lagos and Paris. Hand-dyed adire silk, woven aso-oke textiles, and architectural tailoring.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-wordmark">KÓLÀ STUDIO</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#disassembly">Disassembly</a>
+        <a href="#runway">Runway</a>
+        <a href="#craft">Textile craft</a>
+        <a href="#collection">Collection</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="bag-trigger" id="open-bag-btn" aria-haspopup="dialog" aria-controls="bag-drawer">
+          Bag (<span id="bag-count">0</span>)
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+    <nav class="mobile-nav-links" aria-label="Mobile navigation">
+      <a href="#disassembly">Disassembly</a>
+      <a href="#runway">Runway</a>
+      <a href="#craft">Textile craft</a>
+      <a href="#collection">Collection</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- Section 1: Layered Depth Foreground-Occlusion Hero -->
+    <section class="hero-stage" id="hero-stage">
+      <div class="hero-backdrop-type" id="hero-backdrop-type" aria-hidden="true">KÓLÀ STUDIO</div>
+      <div class="hero-visual-layer" id="hero-visual-layer">
+        <figure class="hero-portrait-frame">
+          <img src="./assets/hero-runway-coat.jpg" alt="Model wearing KÓLÀ Studio sculpted deep-indigo hand-dyed adire silk trench coat" width="900" height="1200">
+        </figure>
+      </div>
+      <div class="hero-foreground-copy">
+        <div class="hero-copy-block">
+          <h1>Tailoring shaped between Lagos and Paris</h1>
+          <p>Hand-dyed Abeokuta adire silk and heavy linen cut into quiet architectural outerwear.</p>
+          <a href="#collection" class="btn-primary">Explore the collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Pinned Scroll-Scrubbed Garment Disassembly -->
+    <section class="disassembly-section" id="disassembly">
+      <div class="disassembly-sticky">
+        <div class="disassembly-grid">
+          <div class="disassembly-copy-col">
+            <h2>Garment disassembly across four silhouettes</h2>
+            <p class="section-intro">Scroll through each seasonal silhouette to examine cut architecture, weave provenance, and hand finishing.</p>
+
+            <div class="chapter-selector" role="radiogroup" aria-label="Select garment chapter">
+              <label class="chapter-tab">
+                <input type="radio" name="disassembly-step" value="0" checked>
+                <span>Indigo Adire Trench</span>
+              </label>
+              <label class="chapter-tab">
+                <input type="radio" name="disassembly-step" value="1">
+                <span>Bone Linen Tailoring</span>
+              </label>
+              <label class="chapter-tab">
+                <input type="radio" name="disassembly-step" value="2">
+                <span>Vermilion Wool Cape</span>
+              </label>
+              <label class="chapter-tab">
+                <input type="radio" name="disassembly-step" value="3">
+                <span>Obsidian Pleated Column</span>
+              </label>
+            </div>
+
+            <div class="disassembly-details" id="disassembly-details">
+              <h3 id="dis-title">Sculpted Indigo Trench</h3>
+              <p id="dis-desc">Cut from crisp double-faced indigo silk resist-dyed in Abeokuta and finished with hand-felled Parisian storm lapels.</p>
+              <dl class="spec-rows">
+                <div class="spec-row">
+                  <dt>Textile weight</dt>
+                  <dd id="dis-weight">340 gsm raw adire silk</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Atelier origin</dt>
+                  <dd id="dis-origin">Victoria Island &amp; Le Marais</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Signature cut</dt>
+                  <dd id="dis-cut">Dropped shoulder gusset with internal storm belt</dd>
+                </div>
+              </dl>
+              <button type="button" class="btn-primary" id="dis-inspect-btn">Inspect piece</button>
+            </div>
+          </div>
+
+          <div class="disassembly-stage-col">
+            <div class="glass-frame-stage" id="glass-frame-stage">
+              <img src="./assets/hero-runway-coat.jpg" alt="Sculpted Indigo Trench" class="stage-plate is-base" data-plate="0">
+              <img src="./assets/look-ivory-tailoring.jpg" alt="Bone Linen Tailoring" class="stage-plate is-wipe" data-plate="1">
+              <img src="./assets/look-vermilion-cape.jpg" alt="Vermilion Wool Cape" class="stage-plate is-wipe" data-plate="2">
+              <img src="./assets/look-obsidian-pleats.jpg" alt="Obsidian Pleated Column" class="stage-plate is-wipe" data-plate="3">
+              <div class="glass-pane-bar" id="glass-pane-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Depth-of-Field Runway Carousel + Docked In This Look -->
+    <section class="runway-section" id="runway">
+      <div class="section-shell">
+        <div class="section-header-row">
+          <div>
+            <h2>Runway edits built as complete uniforms</h2>
+            <p>Step through each look and select your size to add the signature silhouette directly to your bag.</p>
+          </div>
+          <div class="carousel-controls" role="group" aria-label="Runway carousel controls">
+            <button type="button" class="control-pill" id="runway-prev" aria-label="Previous look">Previous</button>
+            <button type="button" class="control-pill" id="runway-next" aria-label="Next look">Next</button>
+          </div>
+        </div>
+
+        <div class="runway-layout">
+          <div class="runway-stage" id="runway-stage" tabindex="0" aria-label="Interactive runway look carousel">
+            <div class="runway-track" id="runway-track">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+
+          <aside class="in-this-look" aria-live="polite">
+            <div class="look-panel-head">
+              <h3 id="look-name">Harmattan Trench Edit</h3>
+              <p class="look-price" id="look-price">₦485,000</p>
+            </div>
+            <p id="look-summary">Full-length adire silk outer layer over pleated tailored wool trousers.</p>
+
+            <div class="look-garments" id="look-garments"></div>
+
+            <fieldset class="size-fieldset">
+              <legend>Select size</legend>
+              <div class="size-options" id="runway-sizes">
+                <label class="size-radio"><input type="radio" name="runway-size" value="XS"><span>XS</span></label>
+                <label class="size-radio"><input type="radio" name="runway-size" value="S"><span>S</span></label>
+                <label class="size-radio"><input type="radio" name="runway-size" value="M" checked><span>M</span></label>
+                <label class="size-radio"><input type="radio" name="runway-size" value="L"><span>L</span></label>
+                <label class="size-radio"><input type="radio" name="runway-size" value="XL"><span>XL</span></label>
+              </div>
+            </fieldset>
+
+            <button type="button" class="btn-primary full-width" id="add-look-btn">Add look to bag</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Cursor-Spotlight Dual-Layer Textile Craft Reveal -->
+    <section class="craft-section" id="craft">
+      <div class="section-shell craft-shell">
+        <div class="craft-header">
+          <h2>Beneath the silhouette lies woven heritage</h2>
+          <p>Glide across the studio plate or sweep the reveal slider to illuminate the hand-loomed bronze and vermilion aso-oke weave beneath the matte wool outer shell.</p>
+        </div>
+
+        <div class="spotlight-stage" id="spotlight-stage">
+          <img src="./assets/textile-asooke-macro.jpg" alt="Macro view of hand-woven Nigerian aso-oke silk with bronze and vermilion geometric weave" class="spotlight-under">
+          <img src="./assets/atelier-portrait-dark.jpg" alt="Low-key tailored coat collar silhouette" class="spotlight-over" id="spotlight-over">
+        </div>
+
+        <div class="spotlight-controls">
+          <label for="spotlight-slider">Sweep textile reveal</label>
+          <input type="range" id="spotlight-slider" min="0" max="100" value="38" aria-label="Sweep textile weave spotlight reveal">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Filterable Collection Storefront -->
+    <section class="collection-section" id="collection">
+      <div class="section-shell">
+        <div class="collection-toolbar">
+          <div>
+            <h2>Seasonal archive ready to ship</h2>
+            <p>Dispatched same day within Lagos and via tracked courier worldwide.</p>
+          </div>
+          <div class="toolbar-controls">
+            <div class="segmented-group" role="radiogroup" aria-label="Filter collection category">
+              <label class="seg-option"><input type="radio" name="cat-filter" value="all" checked><span>All pieces</span></label>
+              <label class="seg-option"><input type="radio" name="cat-filter" value="outerwear"><span>Outerwear</span></label>
+              <label class="seg-option"><input type="radio" name="cat-filter" value="tailoring"><span>Tailoring</span></label>
+              <label class="seg-option"><input type="radio" name="cat-filter" value="evening"><span>Evening</span></label>
+              <label class="seg-option"><input type="radio" name="cat-filter" value="accessories"><span>Accessories</span></label>
+            </div>
+
+            <div class="segmented-group currency-group" role="radiogroup" aria-label="Select currency">
+              <label class="seg-option"><input type="radio" name="currency" value="NGN" checked><span>NGN ₦</span></label>
+              <label class="seg-option"><input type="radio" name="currency" value="USD"><span>USD $</span></label>
+              <label class="seg-option"><input type="radio" name="currency" value="EUR"><span>EUR €</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="collection-grid" id="collection-grid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-grid">
+      <div class="footer-brand">
+        <p class="footer-wordmark">KÓLÀ STUDIO</p>
+        <p>Contemporary ready-to-wear and artisanal tailoring crafted between Victoria Island, Lagos and Le Marais, Paris.</p>
+      </div>
+      <div class="footer-locations">
+        <h3>Ateliers</h3>
+        <p>14 Walter Carrington Crescent, Victoria Island, Lagos</p>
+        <p>22 Rue des Francs-Bourgeois, 75003 Paris</p>
+      </div>
+      <div class="footer-dispatch">
+        <h3>Private dispatch</h3>
+        <form id="newsletter-form" class="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="you@domain.com" required>
+          <button type="submit" class="btn-primary">Join list</button>
+        </form>
+        <p class="form-status" id="newsletter-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick-View Modal -->
+  <div class="modal-backdrop" id="quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-panel">
+      <button type="button" class="close-btn" id="qv-close" aria-label="Close piece details">Close</button>
+      <div class="qv-grid">
+        <figure class="qv-image-wrap">
+          <img id="qv-img" src="./assets/hero-runway-coat.jpg" alt="">
+        </figure>
+        <div class="qv-body">
+          <h2 id="qv-title">Piece title</h2>
+          <p class="qv-price" id="qv-price">₦485,000</p>
+          <p id="qv-desc"></p>
+          <dl class="spec-rows">
+            <div class="spec-row"><dt>Material</dt><dd id="qv-material"></dd></div>
+            <div class="spec-row"><dt>Atelier note</dt><dd id="qv-origin"></dd></div>
+            <div class="spec-row"><dt>Care</dt><dd id="qv-care"></dd></div>
+          </dl>
+          <fieldset class="size-fieldset">
+            <legend>Select size</legend>
+            <div class="size-options" id="qv-sizes">
+              <label class="size-radio"><input type="radio" name="qv-size" value="XS"><span>XS</span></label>
+              <label class="size-radio"><input type="radio" name="qv-size" value="S"><span>S</span></label>
+              <label class="size-radio"><input type="radio" name="qv-size" value="M" checked><span>M</span></label>
+              <label class="size-radio"><input type="radio" name="qv-size" value="L"><span>L</span></label>
+              <label class="size-radio"><input type="radio" name="qv-size" value="XL"><span>XL</span></label>
+            </div>
+          </fieldset>
+          <button type="button" class="btn-primary full-width" id="qv-add-btn">Add to bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="bag-title">Shopping bag</h2>
+        <button type="button" class="close-btn" id="close-bag-btn" aria-label="Close shopping bag">Close</button>
+      </div>
+
+      <div class="bag-items" id="bag-items"></div>
+
+      <div class="bag-summary" id="bag-summary">
+        <fieldset class="shipping-fieldset">
+          <legend>Delivery region</legend>
+          <label class="ship-radio">
+            <input type="radio" name="shipping-tier" value="lagos" checked>
+            <span>Lagos same-day courier</span>
+          </label>
+          <label class="ship-radio">
+            <input type="radio" name="shipping-tier" value="intl">
+            <span>International DHL Express</span>
+          </label>
+        </fieldset>
+
+        <div class="totals-block">
+          <div class="total-line"><span>Shipping</span><span id="bag-shipping">₦8,500</span></div>
+          <div class="total-line is-grand"><span>Total</span><span id="bag-total">₦0</span></div>
+        </div>
+
+        <button type="button" class="btn-primary full-width" id="checkout-btn">Request atelier dispatch</button>
+        <p class="form-status" id="checkout-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
