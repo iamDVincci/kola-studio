@@ -23,7 +23,7 @@
       <a href="#runway" aria-current="page">Runway</a>
       <a href="#filmstrip">Filmstrip</a>
       <a href="#chromatic">Chromatic</a>
-      <a href="#disassembly">Disassembly</a>
+      <a href="#rail">The Rail</a>
       <a href="#collection">Archive</a>
     </nav>
 
@@ -52,7 +52,7 @@
       <a href="#runway">3D Runway</a>
       <a href="#filmstrip">Couture Filmstrip</a>
       <a href="#chromatic">Chromatic Plates</a>
-      <a href="#disassembly">Atelier Disassembly</a>
+      <a href="#rail">The Atelier Rail</a>
       <a href="#craft">Woven Heritage</a>
       <a href="#collection">Archive</a>
     </nav>
@@ -195,12 +195,26 @@
       <div class="filmstrip-sticky">
         <div class="filmstrip-bg-word" id="filmstrip-bg-word" aria-hidden="true">LAGOS · PARIS · COUTURE</div>
         <div class="section-shell filmstrip-head">
-          <h2>Silk, organza, and aso-oke in motion</h2>
-          <p>Scroll to glide through all six house dresses with live velocity lean, or jump any silhouette back onto the 3D runway.</p>
+          <div class="filmstrip-title-group">
+            <h2>Silk, organza, and aso-oke in motion</h2>
+            <p>Drag sideways, use the controls, or scroll to reveal outfits tucked along the runway strip.</p>
+          </div>
+          <div class="filmstrip-controls">
+            <span class="filmstrip-counter tabular-val" id="filmstrip-counter">01 / 06</span>
+            <button type="button" class="control-pill" id="filmstrip-prev" aria-label="Slide filmstrip left">Prev</button>
+            <button type="button" class="control-pill" id="filmstrip-next" aria-label="Slide filmstrip right">Next</button>
+          </div>
         </div>
 
-        <div class="filmstrip-viewport">
+        <div class="filmstrip-viewport" id="filmstrip-viewport">
           <div class="filmstrip-track" id="filmstrip-track"></div>
+        </div>
+
+        <div class="section-shell filmstrip-bottombar">
+          <span class="filmstrip-hint">Drag or scroll sideways to reveal tucked silhouettes</span>
+          <div class="filmstrip-progress" id="filmstrip-progress" role="progressbar" aria-label="Filmstrip progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="filmstrip-thumb" id="filmstrip-thumb"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -228,79 +242,49 @@
       </div>
     </section>
 
-    <!-- Section 4: Pinned Atelier Dress Disassembly + Animated SVG Leader Lines -->
-    <section class="disassembly-section" id="disassembly" data-step="0" aria-label="Atelier garment disassembly">
-      <div class="disassembly-sticky">
-        <div class="section-shell disassembly-shell">
-          <div class="disassembly-topbar">
-            <h2>Garment disassembly across four beats</h2>
-            <div class="step-controls" role="radiogroup" aria-label="Select garment disassembly step">
-              <label class="step-tab"><input type="radio" name="dis-step" value="0" checked><span>Emerald Gown</span></label>
-              <label class="step-tab"><input type="radio" name="dis-step" value="1"><span>Saffron Organza</span></label>
-              <label class="step-tab"><input type="radio" name="dis-step" value="2"><span>Cobalt Cape</span></label>
-              <label class="step-tab"><input type="radio" name="dis-step" value="3"><span>Atelier Trio</span></label>
+    <!-- Section 4: The Atelier Rail (Hanging Couture Garment Rail) -->
+    <section class="rail-section is-loading" id="rail" aria-label="The Atelier Rail hanging couture showroom">
+      <div class="rail-stage" id="rail-stage">
+        <h2 class="rail-headline" id="rail-headline">
+          <span class="w w1">Silhouettes</span><span class="w w2">that</span><span class="w w3">hang</span><span class="w w4">right.</span>
+        </h2>
+
+        <div class="rail-zone" id="rail-zone" tabindex="0" role="region" aria-roledescription="garment rail" aria-label="The Atelier Rail: drag sideways or use arrow keys to slide twenty couture dresses">
+          <svg class="rail-svg" id="rail-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="railGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E9DCBC"/>
+                <stop offset=".45" stop-color="#C2A877"/>
+                <stop offset="1" stop-color="#7F6743"/>
+              </linearGradient>
+            </defs>
+            <path id="rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"/>
+            <path id="rail-main" fill="none" stroke="url(#railGold)"/>
+            <path id="rail-hi" fill="none" stroke="rgba(255,247,226,.85)"/>
+          </svg>
+          <div class="rail-items" id="rail-items"></div>
+        </div>
+
+        <div class="rail-footer">
+          <div class="rail-foot-left" id="rail-foot-left">
+            <div class="rail-hint" id="rail-hint">Hover a dress · click to look closer</div>
+            <div class="rail-label" id="rail-label">
+              <b id="rail-l-name"></b>
+              <span id="rail-l-price" class="tabular-val"></span>
             </div>
           </div>
 
-          <div class="disassembly-arena">
-            <div class="dis-visual-col" id="dis-visual-col">
-              <div class="dis-stage-frame">
-                <img src="./assets/look-01-emerald-1080.webp" alt="Adire Puff-Shoulder Gown" class="dis-plate is-active" data-plate="0">
-                <img src="./assets/look-02-saffron-1080.webp" alt="Saffron Organza Midi Dress" class="dis-plate" data-plate="1">
-                <img src="./assets/look-03-cobalt-1080.webp" alt="Cobalt Aso-Oke Cape Dress" class="dis-plate" data-plate="2">
-
-                <svg class="leader-svg" id="leader-svg" viewBox="0 0 460 600" aria-hidden="true">
-                  <path id="leader-path-1" class="leader-path" d="M 390 185 L 285 185 L 245 215" />
-                  <circle id="leader-dot-1" class="leader-dot" cx="245" cy="215" r="5" />
-                  <path id="leader-path-2" class="leader-path" d="M 390 365 L 290 365 L 248 395" />
-                  <circle id="leader-dot-2" class="leader-dot" cx="248" cy="395" r="5" />
-                </svg>
-              </div>
+          <div class="rail-nav-cluster">
+            <button type="button" class="rail-nudge" id="rail-prev" aria-label="Slide rail left">Prev</button>
+            <div class="rail-progress" id="rail-progress" aria-label="Rail position">
+              <div class="rail-thumb" id="rail-thumb"></div>
             </div>
+            <button type="button" class="rail-nudge" id="rail-next" aria-label="Slide rail right">Next</button>
+          </div>
 
-            <div class="dis-hud-col" id="dis-hud-col">
-              <h3 id="dis-title">Adire Puff-Shoulder Gown</h3>
-              <p id="dis-desc">Hand-dyed jewel emerald adire duchess silk pleated over structured shoulder stays in Lagos and finished in Paris.</p>
-
-              <div class="callout-stack">
-                <div class="hud-callout">
-                  <p class="callout-name" id="callout-1-name">Sculpted puff shoulder</p>
-                  <p class="callout-note" id="callout-1-note">Internal organza armature supporting crisp vertical sleeve pleats</p>
-                </div>
-                <div class="hud-callout">
-                  <p class="callout-name" id="callout-2-name">Bias-cut adire skirt</p>
-                  <p class="callout-note" id="callout-2-note">Abeokuta resist-dyed silk panel aligned cleanly across side seams</p>
-                </div>
-              </div>
-
-              <dl class="spec-rows">
-                <div class="spec-row"><dt>Atelier origin</dt><dd id="dis-origin">Victoria Island &amp; Le Marais</dd></div>
-                <div class="spec-row"><dt>Piece guide</dt><dd id="dis-price" class="tabular-val">₦680,000</dd></div>
-              </dl>
-
-              <button type="button" class="btn-primary btn-light" id="dis-inspect-btn">Inspect gown</button>
-            </div>
-
-            <aside class="shop-look-drawer" id="shop-look-drawer" aria-label="Atelier Trio Bundle">
-              <h3>Atelier Trio Bundle</h3>
-              <p class="shop-sub">Select your fit to add all three signature house dresses straight into your bag.</p>
-              <div class="bundle-items" id="bundle-items"></div>
-              <fieldset class="size-fieldset">
-                <legend>Select dress size</legend>
-                <div class="size-options">
-                  <label class="size-radio is-dark"><input type="radio" name="bundle-size" value="XS"><span>XS</span></label>
-                  <label class="size-radio is-dark"><input type="radio" name="bundle-size" value="S"><span>S</span></label>
-                  <label class="size-radio is-dark"><input type="radio" name="bundle-size" value="M" checked><span>M</span></label>
-                  <label class="size-radio is-dark"><input type="radio" name="bundle-size" value="L"><span>L</span></label>
-                  <label class="size-radio is-dark"><input type="radio" name="bundle-size" value="XL"><span>XL</span></label>
-                </div>
-              </fieldset>
-              <div class="bundle-totals">
-                <span class="bundle-strike tabular-val" id="bundle-strike">₦1,940,000</span>
-                <span class="bundle-final tabular-val" id="bundle-final">₦1,746,000</span>
-              </div>
-              <button type="button" class="btn-primary btn-light full-width" id="add-bundle-btn">Add trio to bag</button>
-            </aside>
+          <div class="rail-foot-right">
+            <p>Cut from Nigerian silk and organza.<br>Tailored to order. Made to last.</p>
+            <a class="rail-cta" href="#collection">Explore the archive <svg viewBox="0 0 15 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"/></svg></a>
           </div>
         </div>
       </div>
@@ -375,6 +359,41 @@
       <p class="giant-footer-wordmark" id="giant-footer-wordmark" aria-hidden="true">KÓLÀ STUDIO</p>
     </div>
   </footer>
+
+  <!-- Hanging Quick-View Overlay for The Atelier Rail -->
+  <div class="rail-qv" id="rail-qv" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rail-qv-name">
+    <div class="rail-qv-backdrop"></div>
+    <div class="rail-qv-rod" id="rail-qv-rod" aria-hidden="true"></div>
+    <div class="rail-qv-img" id="rail-qv-img"></div>
+    <button type="button" class="rail-qv-close" id="rail-qv-close" data-in aria-label="Close hanging quick view">
+      Close <svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13"/></svg>
+    </button>
+    <div class="rail-qv-info">
+      <div class="rail-qv-count tabular-val" id="rail-qv-count" data-in></div>
+      <div class="rail-qv-name" id="rail-qv-name" data-in></div>
+      <div class="rail-qv-price tabular-val" id="rail-qv-price" data-in></div>
+      <div class="rail-tabs" data-in>
+        <button type="button" class="on" data-view="front">Front</button>
+        <button type="button" data-view="back">Back</button>
+      </div>
+      <div class="rail-sz-l" data-in>SIZE</div>
+      <div class="rail-sizes" id="rail-qv-sizes" data-in>
+        <button type="button">XS</button>
+        <button type="button" class="on">S</button>
+        <button type="button">M</button>
+        <button type="button">L</button>
+        <button type="button">XL</button>
+      </div>
+      <button type="button" class="rail-add" id="rail-qv-add" data-in>
+        <span class="rail-spin" aria-hidden="true"></span>
+        <span id="rail-qv-add-txt">Add to bag</span>
+      </button>
+      <div class="rail-qv-meta" data-in>
+        <span id="rail-qv-meta-name"></span>
+        <button type="button" id="rail-qv-specs">Inspect full details</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Quick-View Modal -->
   <div class="modal-backdrop" id="quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>

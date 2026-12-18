@@ -349,6 +349,36 @@
     }
   ];
 
+  // Add 2 additional atelier couture gowns so The Atelier Rail showcases all 8 dresses
+  const EXTRA_RAIL_ITEMS = [
+    {
+      id: 'turquoise-kaftan-gown',
+      name: 'Turquoise Jacquard Kaftan Gown',
+      category: 'dresses',
+      featured: false,
+      priceNGN: 640000,
+      img: './assets/item-7-1.webp',
+      lookName: 'Peacock Jacquard',
+      desc: 'Peacock-turquoise and spun-gold woven silk jacquard caftan evening gown cut with sweeping architectural kimono sleeves.',
+      material: '100% Italian silk jacquard',
+      origin: 'Loomed in Como, finished in Lagos',
+      care: 'Specialist dry clean only'
+    },
+    {
+      id: 'crimson-tiered-gown',
+      name: 'Crimson Tiered Silk Gown',
+      category: 'dresses',
+      featured: false,
+      priceNGN: 665000,
+      img: './assets/item-8-1.webp',
+      lookName: 'Crimson Faille',
+      desc: 'Vermilion-crimson silk faille evening gown engineered with a sculpted sweetheart bodice and cascading asymmetric ruffle hem.',
+      material: '100% heavy silk faille',
+      origin: 'Victoria Island & Le Marais',
+      care: 'Specialist dry clean only'
+    }
+  ];
+
   // Build flat catalog & variant ID map (starting 7100000000000)
   const ALL_ITEMS = [];
   const VARIANT_MAP = new Map();
@@ -364,10 +394,25 @@
       });
       item.variants = variants;
       item.lookIdx = lookIdx;
+      item.lookName = look.name;
       item.cardNum = itemIdx + 1;
       item.anchor = `#look-${lookIdx + 1}-${itemIdx + 1}`;
       ALL_ITEMS.push(item);
     });
+  });
+
+  EXTRA_RAIL_ITEMS.forEach((item, idx) => {
+    const variants = SIZES.map((sz) => {
+      const vid = nextVariantId++;
+      const vObj = { id: vid, a: true, o: [sz] };
+      VARIANT_MAP.set(vid, { item, size: sz, lookIdx: 6 + idx });
+      return vObj;
+    });
+    item.variants = variants;
+    item.lookIdx = 6 + idx;
+    item.cardNum = 1;
+    item.anchor = `#rail`;
+    ALL_ITEMS.push(item);
   });
 
   // Curated 12-item Archive grid (6 dresses + 3 bags/jewelry + 3 signature heels) = zero orphan rows
@@ -386,47 +431,22 @@
     'rosegold-heels'
   ];
 
-  const DISASSEMBLY_STEPS = [
-    {
-      title: 'Adire Puff-Shoulder Gown',
-      desc: 'Hand-dyed jewel emerald adire duchess silk pleated over structured shoulder stays in Lagos and finished in Paris.',
-      origin: 'Victoria Island & Le Marais',
-      priceNGN: 680000,
-      pieceId: 'emerald-gown',
-      c1Name: 'Sculpted puff shoulder',
-      c1Note: 'Internal organza armature supporting crisp vertical sleeve pleats',
-      c2Name: 'Bias-cut adire skirt',
-      c2Note: 'Abeokuta resist-dyed silk panel aligned cleanly across side seams',
-      p1: 'M 390 185 L 285 185 L 245 215',
-      p2: 'M 390 365 L 290 365 L 248 395'
-    },
-    {
-      title: 'Saffron Organza Midi Dress',
-      desc: 'Sunlit saffron triple-weave silk organza folded into three-dimensional origami peplum wings around a tailored column.',
-      origin: 'Lagos pattern room',
-      priceNGN: 540000,
-      pieceId: 'saffron-organza-dress',
-      c1Name: 'Origami shoulder wing',
-      c1Note: 'Stiffened raw-edge organza curve engineered to hold floating volume',
-      c2Name: 'Tiered architectural peplum',
-      c2Note: 'Hand-pressed knife folds framing the waist above a clean pencil skirt',
-      p1: 'M 390 190 L 295 190 L 265 218',
-      p2: 'M 390 295 L 280 295 L 240 315'
-    },
-    {
-      title: 'Cobalt Aso-Oke Cape Dress',
-      desc: 'Electric royal-cobalt hand-loomed aso-oke mini dress paired with a dramatic floor-sweeping silk opera cape.',
-      origin: 'Iseyin looms & Paris atelier',
-      priceNGN: 720000,
-      pieceId: 'cobalt-cape-dress',
-      c1Name: 'Hand-loomed bodice',
-      c1Note: 'Tightly woven cotton-silk geometric strip panels sculpted cleanly to the waist',
-      c2Name: 'Floor-grazing silk cape',
-      c2Note: 'Fluid royal cobalt duchess satin anchored cleanly at the shoulder yoke',
-      p1: 'M 390 215 L 285 215 L 240 245',
-      p2: 'M 390 385 L 295 385 L 265 425'
-    }
+  const RAIL_DRESS_IDS = [
+    'emerald-gown',
+    'saffron-organza-dress',
+    'cobalt-cape-dress',
+    'fuchsia-pleat-gown',
+    'tangerine-satin-dress',
+    'amethyst-lantern-dress',
+    'turquoise-kaftan-gown',
+    'crimson-tiered-gown'
   ];
+
+  const RAIL_BOX = {
+    side: [[44, 905, 170], [44, 865, 511], [44, 895, 850], [44, 895, 1190], [1068, 875, 169], [1068, 865, 511], [1068, 894, 852], [1068, 920, 1192]],
+    front: [[44, 807, 170], [44, 863, 510], [44, 694, 851], [44, 895, 1172], [1068, 875, 170], [1068, 853, 510], [1068, 636, 850], [1068, 810, 1189]],
+    back: [[44, 802, 170], [44, 858, 509], [44, 695, 850], [44, 895, 1206], [1068, 875, 169], [1068, 863, 510], [1068, 641, 850], [1068, 819, 1189]]
+  };
 
   // Ripe 17-point smoothstep differential-parallax wipe curve
   const WIPE_CURVE = [
@@ -451,9 +471,7 @@
   const state = {
     currency: 'NGN',
     category: 'all',
-    disStep: 0,
     chromIdx: 0,
-    chromBusy: false,
     shippingTier: 'lagos',
     quickViewId: null
   };
@@ -1874,10 +1892,78 @@
     window.RunwayNative = document.querySelector('runway-section');
   })();
 
-  // 4. Section 2: Scroll-Velocity Horizontal Couture Filmstrip
+  // 4. Section 2: Interactive Horizontal Couture Filmstrip (Drag + Controls + Scroll Glide)
   const filmstripSection = document.getElementById('filmstrip');
+  const filmstripViewport = document.getElementById('filmstrip-viewport');
   const filmstripTrack = document.getElementById('filmstrip-track');
   const filmstripBgWord = document.getElementById('filmstrip-bg-word');
+  const filmstripPrev = document.getElementById('filmstrip-prev');
+  const filmstripNext = document.getElementById('filmstrip-next');
+  const filmstripCounter = document.getElementById('filmstrip-counter');
+  const filmstripProgress = document.getElementById('filmstrip-progress');
+  const filmstripThumb = document.getElementById('filmstrip-thumb');
+
+  let filmManualX = 0;
+  let filmScrollX = 0;
+  let filmCurX = 0;
+  let filmTargetX = 0;
+  let filmSkew = 0;
+  let filmAnimId = null;
+  let filmSuppressClickUntil = 0;
+
+  function filmMaxShift() {
+    return Math.max(0, filmstripTrack.scrollWidth - window.innerWidth + 48);
+  }
+
+  function updateFilmUI(x, maxShift) {
+    const p = maxShift > 0 ? Math.max(0, Math.min(1, x / maxShift)) : 0;
+    if (filmstripThumb) filmstripThumb.style.left = `${(p * 64).toFixed(2)}%`;
+    if (filmstripProgress) filmstripProgress.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+    if (filmstripCounter) {
+      const idx = Math.min(LOOKS.length, Math.max(1, Math.round(p * (LOOKS.length - 1)) + 1));
+      filmstripCounter.textContent = `${String(idx).padStart(2, '0')} / ${String(LOOKS.length).padStart(2, '0')}`;
+    }
+  }
+
+  function stepFilmLoop() {
+    filmAnimId = null;
+    const vw = window.innerWidth;
+    if (vw <= 960) return;
+
+    const maxShift = filmMaxShift();
+    filmManualX = Math.max(-filmScrollX, Math.min(maxShift - filmScrollX, filmManualX));
+    filmTargetX = Math.max(0, Math.min(maxShift, filmScrollX + filmManualX));
+    const prevX = filmCurX;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    filmCurX = reduced ? filmTargetX : filmCurX + (filmTargetX - filmCurX) * 0.14;
+
+    if (Math.abs(filmTargetX - filmCurX) < 0.35) {
+      filmCurX = filmTargetX;
+    }
+
+    const dx = filmCurX - prevX;
+    if (reduced) {
+      filmSkew = 0;
+      filmstripTrack.style.transform = `translate3d(${(-filmCurX).toFixed(1)}px, 0, 0)`;
+    } else {
+      const tgtSkew = Math.max(-4.5, Math.min(4.5, -dx * 0.14));
+      filmSkew += (tgtSkew - filmSkew) * 0.3;
+      if (Math.abs(filmSkew) < 0.05) filmSkew = 0;
+      filmstripTrack.style.transform = `translate3d(${(-filmCurX).toFixed(1)}px, 0, 0) skewX(${filmSkew.toFixed(2)}deg)`;
+    }
+
+    const p = maxShift > 0 ? filmCurX / maxShift : 0;
+    filmstripBgWord.style.setProperty('--bg-word-x', `${(-p * 280).toFixed(1)}px`);
+    updateFilmUI(filmCurX, maxShift);
+
+    if (Math.abs(filmTargetX - filmCurX) >= 0.35 || Math.abs(filmSkew) >= 0.05) {
+      filmAnimId = requestAnimationFrame(stepFilmLoop);
+    }
+  }
+
+  function kickFilmLoop() {
+    if (filmAnimId === null) filmAnimId = requestAnimationFrame(stepFilmLoop);
+  }
 
   function renderFilmstrip() {
     filmstripTrack.innerHTML = LOOKS.map((look, i) => {
@@ -1885,7 +1971,7 @@
       return `
         <article class="film-card">
           <div class="film-card-stage" style="background: linear-gradient(180deg, ${look.bg}14 0%, ${look.bg}06 100%);">
-            <img src="${look.img640}" alt="${look.name}" loading="lazy">
+            <img src="${look.img640}" alt="${look.name}" draggable="false" loading="lazy">
           </div>
           <div class="film-card-body">
             <div class="film-card-top">
@@ -1904,6 +1990,7 @@
 
     filmstripTrack.querySelectorAll('[data-jump-runway]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (performance.now() < filmSuppressClickUntil) return;
         const idx = Number(btn.dataset.jumpRunway);
         if (window.RunwayNative) window.RunwayNative.go(idx);
         document.getElementById('runway').scrollIntoView({ behavior: 'smooth' });
@@ -1911,9 +1998,92 @@
     });
 
     filmstripTrack.querySelectorAll('[data-qv-open]').forEach((btn) => {
-      btn.addEventListener('click', () => openQuickView(btn.dataset.qvOpen));
+      btn.addEventListener('click', () => {
+        if (performance.now() < filmSuppressClickUntil) return;
+        openQuickView(btn.dataset.qvOpen);
+      });
     });
   }
+
+  function shiftFilmstripBy(deltaPx) {
+    if (window.innerWidth <= 960) {
+      filmstripTrack.scrollBy({ left: deltaPx, behavior: 'smooth' });
+      return;
+    }
+    const maxShift = filmMaxShift();
+    filmManualX = Math.max(-filmScrollX, Math.min(maxShift - filmScrollX, filmManualX + deltaPx));
+    kickFilmLoop();
+  }
+
+  filmstripPrev.addEventListener('click', () => shiftFilmstripBy(-340));
+  filmstripNext.addEventListener('click', () => shiftFilmstripBy(340));
+
+  if (filmstripProgress) {
+    filmstripProgress.addEventListener('click', (e) => {
+      const rect = filmstripProgress.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+      if (window.innerWidth <= 960) {
+        const ms = Math.max(0, filmstripTrack.scrollWidth - filmstripTrack.clientWidth);
+        filmstripTrack.scrollTo({ left: frac * ms, behavior: 'smooth' });
+      } else {
+        const maxShift = filmMaxShift();
+        filmManualX = frac * maxShift - filmScrollX;
+        kickFilmLoop();
+      }
+    });
+  }
+
+  let filmDrag = null;
+  filmstripViewport.addEventListener('pointerdown', (e) => {
+    if (window.innerWidth <= 960 || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (e.target.closest('button')) return;
+    filmDrag = { x: e.clientX, startManual: filmManualX, moved: false, lx: e.clientX, v: 0, tm: performance.now() };
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!filmDrag) return;
+    const dx = e.clientX - filmDrag.x;
+    if (!filmDrag.moved && Math.abs(dx) > 6) {
+      filmDrag.moved = true;
+      filmstripViewport.classList.add('is-dragging');
+    }
+    if (filmDrag.moved) {
+      const now = performance.now();
+      filmDrag.v = (e.clientX - filmDrag.lx) / Math.max(1, now - filmDrag.tm);
+      filmDrag.lx = e.clientX;
+      filmDrag.tm = now;
+      const maxShift = filmMaxShift();
+      filmManualX = Math.max(-filmScrollX, Math.min(maxShift - filmScrollX, filmDrag.startManual - dx * 1.15));
+      kickFilmLoop();
+    }
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!filmDrag) return;
+    if (filmDrag.moved) {
+      const maxShift = filmMaxShift();
+      filmManualX = Math.max(-filmScrollX, Math.min(maxShift - filmScrollX, filmManualX - filmDrag.v * 220));
+      filmSuppressClickUntil = performance.now() + 90;
+      kickFilmLoop();
+    }
+    filmDrag = null;
+    filmstripViewport.classList.remove('is-dragging');
+  });
+
+  filmstripSection.addEventListener('wheel', (e) => {
+    if (window.innerWidth <= 960) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+      e.preventDefault();
+      shiftFilmstripBy(e.deltaX * 0.9);
+    }
+  }, { passive: false });
+
+  filmstripTrack.addEventListener('scroll', () => {
+    if (window.innerWidth <= 960) {
+      const ms = Math.max(0, filmstripTrack.scrollWidth - filmstripTrack.clientWidth);
+      updateFilmUI(filmstripTrack.scrollLeft, ms);
+    }
+  }, { passive: true });
 
   // 5. Section 3: Ripe 17-Point Smoothstep Chromatic Couture Wipe
   const chromStage = document.getElementById('chromatic-stage');
@@ -2080,95 +2250,617 @@
     }
   });
 
-  // 6. Section 4: Pinned Couture Disassembly
-  const disassemblySection = document.getElementById('disassembly');
-  const disPlates = Array.from(document.querySelectorAll('.dis-plate'));
-  const stepRadios = Array.from(document.querySelectorAll('input[name="dis-step"]'));
-  const leaderP1 = document.getElementById('leader-path-1');
-  const leaderP2 = document.getElementById('leader-path-2');
-  const leaderD1 = document.getElementById('leader-dot-1');
-  const leaderD2 = document.getElementById('leader-dot-2');
+  // 6. Section 4: The Atelier Rail (20 Hanging Dresses + Curved Gold Rail + Hanging Quick-View)
+  const railSection = document.getElementById('rail');
+  const railStage = document.getElementById('rail-stage');
+  const railZone = document.getElementById('rail-zone');
+  const railItemsEl = document.getElementById('rail-items');
+  const railSvg = document.getElementById('rail-svg');
+  const railMainPath = document.getElementById('rail-main');
+  const railHiPath = document.getElementById('rail-hi');
+  const railShadowPath = document.getElementById('rail-shadow');
+  const railFootLeft = document.getElementById('rail-foot-left');
+  const railHintEl = document.getElementById('rail-hint');
+  const railLNameEl = document.getElementById('rail-l-name');
+  const railLPriceEl = document.getElementById('rail-l-price');
+  const railProgressEl = document.getElementById('rail-progress');
+  const railThumbEl = document.getElementById('rail-thumb');
+  const railQvEl = document.getElementById('rail-qv');
+  const railQvImg = document.getElementById('rail-qv-img');
+  const railQvRod = document.getElementById('rail-qv-rod');
+  const railQvInfo = document.querySelector('.rail-qv-info');
 
-  function updateDisassemblyStep(stepIdx) {
-    if (state.disStep === stepIdx && disassemblySection.dataset.step === String(stepIdx)) return;
-    state.disStep = stepIdx;
-    disassemblySection.dataset.step = String(stepIdx);
-    stepRadios.forEach((r, i) => { r.checked = i === stepIdx; });
+  const RAIL_SHEETS = {
+    side: './assets/rail-sheet-side.webp',
+    front: './assets/rail-sheet-front.webp',
+    back: './assets/rail-sheet-back.webp'
+  };
+  const RAIL_SW = 1360;
+  const RAIL_CELL = 340;
+  const RAIL_LOADED = {};
+  for (const v in RAIL_SHEETS) {
+    RAIL_LOADED[v] = new Promise((res) => {
+      const im = new Image();
+      im.onload = im.onerror = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(res);
+      im.src = RAIL_SHEETS[v];
+    });
+  }
 
-    const visualIdx = Math.min(2, stepIdx);
-    disPlates.forEach((p, idx) => p.classList.toggle('is-active', idx === visualIdx));
+  const RAIL_ORDER = [0, 1, 2, 3, 4, 5, 6, 7, 0, 2, 4, 6, 1, 3, 5, 7, 0, 3, 5, 2];
+  const RAIL_TILT = RAIL_ORDER.map((_, i) => [-5, 4, -3, 6, -4, 3, -6, 4, -3, 5][i % 10]);
 
-    if (stepIdx < 3) {
-      const d = DISASSEMBLY_STEPS[stepIdx];
-      document.getElementById('dis-title').textContent = d.title;
-      document.getElementById('dis-desc').textContent = d.desc;
-      document.getElementById('dis-origin').textContent = d.origin;
-      document.getElementById('dis-price').textContent = formatMoney(d.priceNGN);
-      document.getElementById('callout-1-name').textContent = d.c1Name;
-      document.getElementById('callout-1-note').textContent = d.c1Note;
-      document.getElementById('callout-2-name').textContent = d.c2Name;
-      document.getElementById('callout-2-note').textContent = d.c2Note;
-      leaderP1.setAttribute('d', d.p1);
-      leaderP2.setAttribute('d', d.p2);
-      const end1 = d.p1.split(' ').slice(-2);
-      const end2 = d.p2.split(' ').slice(-2);
-      leaderD1.setAttribute('cx', end1[0]);
-      leaderD1.setAttribute('cy', end1[1]);
-      leaderD2.setAttribute('cx', end2[0]);
-      leaderD2.setAttribute('cy', end2[1]);
+  function railItemFor(k) {
+    const id = RAIL_DRESS_IDS[k];
+    return ALL_ITEMS.find((x) => x.id === id) || ALL_ITEMS[0];
+  }
+
+  function railCrop(view, k) {
+    const [y, h, hx] = RAIL_BOX[view][k];
+    return { x: hx - RAIL_CELL / 2, y, w: RAIL_CELL, h: h + 6 };
+  }
+
+  function paintRailFace(el, view, k, s) {
+    const c = railCrop(view, k);
+    el.style.width = `${c.w * s}px`;
+    el.style.height = `${c.h * s}px`;
+    el.style.left = `${(-c.w / 2) * s}px`;
+    el.style.backgroundImage = `url("${RAIL_SHEETS[view]}")`;
+    el.style.backgroundSize = `${RAIL_SW * s}px auto`;
+    el.style.backgroundPosition = `${-c.x * s}px ${-c.y * s}px`;
+    return c;
+  }
+
+  const railPieces = RAIL_ORDER.map((k, i) => {
+    const dress = railItemFor(k);
+    const g = document.createElement('div');
+    g.className = 'rail-g';
+    g.innerHTML = `<div class="rail-drop"><div class="rail-sway"><div class="rail-lift"><div class="rail-face side"></div><div class="rail-face front"></div><div class="rail-tag tabular-val">${formatMoney(dress.priceNGN)}</div></div></div></div><div class="rail-shadow"></div><button type="button" class="rail-hit" aria-label="${dress.name}, ${formatMoney(dress.priceNGN)}"></button>`;
+    railItemsEl.appendChild(g);
+    return {
+      k,
+      i,
+      dress,
+      el: g,
+      drop: g.firstChild,
+      sway: g.querySelector('.rail-sway'),
+      side: g.querySelector('.rail-face.side'),
+      front: g.querySelector('.rail-face.front'),
+      tag: g.querySelector('.rail-tag'),
+      shadow: g.querySelector('.rail-shadow'),
+      hit: g.querySelector('.rail-hit'),
+      off: 0,
+      a: 0,
+      av: 0,
+      len: 0
+    };
+  });
+
+  let railU = 1;
+  let railCfg = { top: 205, sag: 72, gap: 121, gs: 0.455, start: 113 };
+  let railCur = 0;
+  let railTarget = 0;
+  let railVel = 0;
+  let railMaxS = 0;
+  let railHov = -1;
+  let railLastW = 0;
+  let railQvIdx = -1;
+  let railQvToken = 0;
+  let railLoadingAdd = false;
+  let railVisible = false;
+  let railStartedIntro = false;
+
+  const railClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function readRailCfg() {
+    const cs = getComputedStyle(railSection);
+    const num = (v, fallback) => {
+      const n = parseFloat(cs.getPropertyValue(v));
+      return Number.isFinite(n) ? n : fallback;
+    };
+    railCfg = {
+      top: num('--rail-top', 205),
+      sag: num('--rail-sag', 72),
+      gap: num('--rail-gap', 121),
+      gs: num('--rail-gs', 0.455),
+      start: num('--rail-start', 113)
+    };
+  }
+
+  function railY(x, W) {
+    const t = (x - W / 2) / (W / 2);
+    return railCfg.top * railU + railCfg.sag * railU * (1 - t * t) - railZone.offsetTop;
+  }
+
+  function drawRailCurve() {
+    const W = railStage.clientWidth;
+    if (!(W > 0) || !(railU > 0)) return;
+    const y0 = railY(0, W);
+    const yc = 2 * railY(W / 2, W) - y0;
+    const dd = `M0 ${y0} Q${W / 2} ${yc} ${W} ${y0}`;
+    railSvg.setAttribute('height', String(Math.max(10, yc + 20)));
+    railMainPath.setAttribute('d', dd);
+    railMainPath.setAttribute('stroke-width', String(5.2 * railU));
+    railHiPath.setAttribute('d', `M0 ${y0 - 1.3 * railU} Q${W / 2} ${yc - 1.3 * railU} ${W} ${y0 - 1.3 * railU}`);
+    railHiPath.setAttribute('stroke-width', String(1.1 * railU));
+    railShadowPath.setAttribute('d', `M0 ${y0 + 4 * railU} Q${W / 2} ${yc + 4 * railU} ${W} ${y0 + 4 * railU}`);
+    railShadowPath.setAttribute('stroke-width', String(3 * railU));
+  }
+
+  function railBounds() {
+    const W = railStage.clientWidth;
+    const span = railCfg.start * railU * 2 + (railPieces.length - 1) * railCfg.gap * railU;
+    railMaxS = Math.max(0, span - W);
+  }
+
+  function railLayout() {
+    const w = railStage.clientWidth || window.innerWidth;
+    const h = railStage.clientHeight || window.innerHeight;
+    if (!(w > 0 && h > 0)) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    railU = vw <= 820 ? Math.min(vw / 390, vh / 780) : Math.min(w / 1440, h / 820);
+    railSection.style.setProperty('--ru', `${railU}px`);
+    railQvEl.style.setProperty('--ru', `${railU}px`);
+    readRailCfg();
+    const s = railCfg.gs * railU;
+    railPieces.forEach((o, i) => {
+      const c = paintRailFace(o.side, 'side', o.k, s);
+      paintRailFace(o.front, 'front', o.k, s);
+      o.len = c.h * s;
+      o.tag.style.left = `${(-10 * railU * railCfg.gs) / 0.455}px`;
+      o.tag.style.top = `${(52 * railU * railCfg.gs) / 0.455}px`;
+      o.tag.style.transform = `rotate(${RAIL_TILT[i]}deg)`;
+      o.hit.style.left = `${(-railCfg.gap / 2) * railU}px`;
+      o.hit.style.width = `${railCfg.gap * railU}px`;
+      o.hit.style.height = `${o.len}px`;
+      o.shadow.style.width = `${(110 * railU * railCfg.gs) / 0.48}px`;
+      o.shadow.style.left = `${(-55 * railU * railCfg.gs) / 0.48}px`;
+      o.shadow.style.top = `${o.len + 4 * railU}px`;
+    });
+    drawRailCurve();
+    railBounds();
+  }
+
+  function syncRailCurrency() {
+    railPieces.forEach((o) => {
+      const priceText = formatMoney(o.dress.priceNGN);
+      o.tag.textContent = priceText;
+      o.hit.setAttribute('aria-label', `${o.dress.name}, ${priceText}`);
+    });
+    if (railHov >= 0) {
+      railLPriceEl.textContent = formatMoney(railPieces[railHov].dress.priceNGN);
     }
-    renderBundleDrawer();
+    if (railQvIdx >= 0) {
+      document.getElementById('rail-qv-price').textContent = formatMoney(railPieces[railQvIdx].dress.priceNGN);
+    }
   }
 
-  function renderBundleDrawer() {
-    const trio = [
-      ALL_ITEMS.find((x) => x.id === 'emerald-gown'),
-      ALL_ITEMS.find((x) => x.id === 'saffron-organza-dress'),
-      ALL_ITEMS.find((x) => x.id === 'cobalt-cape-dress')
-    ];
-    const rawTotal = trio.reduce((s, x) => s + x.priceNGN, 0);
-    const discounted = Math.round(rawTotal * 0.9);
-    document.getElementById('bundle-items').innerHTML = trio.map((it) => `
-      <div class="bundle-item-row">
-        <span>${it.name}</span>
-        <span class="tabular-val">${formatMoney(it.priceNGN)}</span>
-      </div>
-    `).join('');
-    document.getElementById('bundle-strike').textContent = formatMoney(rawTotal);
-    document.getElementById('bundle-final').textContent = formatMoney(discounted);
-  }
+  let railLastFrame = performance.now();
+  function railFrame(now) {
+    if (!railVisible && railQvIdx < 0) {
+      railLastFrame = now;
+      requestAnimationFrame(railFrame);
+      return;
+    }
+    const dt = Math.min(3, (now - railLastFrame) / 16.667);
+    railLastFrame = now;
+    const W = railStage.clientWidth;
+    if (W !== railLastW && W > 0) {
+      railLastW = W;
+      drawRailCurve();
+      railBounds();
+    }
+    railTarget = railClamp(railTarget, 0, railMaxS);
+    const prev = railCur;
+    railCur += (railTarget - railCur) * (1 - Math.pow(1 - 0.085, dt));
+    railVel = (railCur - prev) / Math.max(0.001, dt);
 
-  stepRadios.forEach((radio) => {
-    radio.addEventListener('change', (e) => {
-      const idx = Number(e.target.value);
-      const isSticky = window.innerWidth > 960 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (isSticky) {
-        const rect = disassemblySection.getBoundingClientRect();
-        const top = rect.top + window.scrollY - 88;
-        const travel = Math.max(1, disassemblySection.offsetHeight - window.innerHeight);
-        const target = idx === 0 ? 0.02 : (idx / 3) * 0.94;
-        window.scrollTo({ top: top + travel * target, behavior: 'smooth' });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    railPieces.forEach((o, i) => {
+      const d = railHov < 0 ? 0 : i - railHov;
+      const ad = Math.abs(d);
+      const offT = railHov < 0 || d === 0
+        ? 0
+        : (Math.sign(d) * [0, 50, 24, 9, 0][Math.min(ad, 4)] * railU * railCfg.gs) / 0.48;
+      o.off += (offT - o.off) * (1 - Math.pow(1 - 0.16, dt));
+      const x = railCfg.start * railU + i * railCfg.gap * railU - railCur + o.off;
+      const y = railY(x, W) - 3 * railU;
+      o.el.style.transform = `translate3d(${x}px,${y}px,0)`;
+      if (!reduced) {
+        const at = railClamp(-railVel * 0.22, -7, 7);
+        o.av += (at - o.a) * 0.05 * dt;
+        o.av *= Math.pow(0.88, dt);
+        o.a += o.av * dt;
+        o.sway.style.transform = `rotate(${o.a.toFixed(3)}deg)`;
       } else {
-        updateDisassemblyStep(idx);
+        o.sway.style.transform = '';
       }
     });
+
+    const p = railMaxS > 0 ? railCur / railMaxS : 0;
+    railThumbEl.style.left = `${(p * 42).toFixed(2)}%`;
+    requestAnimationFrame(railFrame);
+  }
+
+  function setRailHover(i) {
+    if (railHov === i) return;
+    if (railHov >= 0) railPieces[railHov].el.classList.remove('hov');
+    railHov = i;
+    if (i >= 0) {
+      railPieces[i].el.classList.add('hov');
+      railLNameEl.textContent = railPieces[i].dress.name;
+      railLPriceEl.textContent = formatMoney(railPieces[i].dress.priceNGN);
+      railFootLeft.classList.add('on');
+    } else {
+      railFootLeft.classList.remove('on');
+    }
+  }
+
+  // Rail scroll, drag, fling & arrow navigation
+  railZone.addEventListener('wheel', (e) => {
+    if (document.body.classList.contains('rail-qv-open')) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+      e.preventDefault();
+      railTarget += e.deltaX * 0.9;
+    }
+  }, { passive: false });
+
+  let railDrag = null;
+  let railMoved = false;
+  railZone.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    railDrag = { x: e.clientX, t: railTarget, lx: e.clientX, v: 0, tm: performance.now() };
+    railMoved = false;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!railDrag) return;
+    const dx = e.clientX - railDrag.x;
+    if (Math.abs(dx) > 6 && !railMoved) {
+      railMoved = true;
+      railZone.classList.add('dragging');
+      setRailHover(-1);
+    }
+    if (railMoved) {
+      railTarget = railDrag.t - dx * 1.15;
+      const now = performance.now();
+      railDrag.v = (e.clientX - railDrag.lx) / Math.max(1, now - railDrag.tm);
+      railDrag.lx = e.clientX;
+      railDrag.tm = now;
+    }
+  });
+  window.addEventListener('pointerup', () => {
+    if (railDrag && railMoved) {
+      railTarget -= railDrag.v * 260;
+    }
+    railDrag = null;
+    railZone.classList.remove('dragging');
   });
 
-  document.getElementById('dis-inspect-btn').addEventListener('click', () => {
-    const pieceId = DISASSEMBLY_STEPS[Math.min(2, state.disStep)].pieceId;
-    openQuickView(pieceId);
+  railZone.addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('rail-qv-open')) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      railTarget += railCfg.gap * railU;
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      railTarget -= railCfg.gap * railU;
+    }
   });
 
-  document.getElementById('add-bundle-btn').addEventListener('click', async () => {
-    const size = document.querySelector('input[name="bundle-size"]:checked')?.value || 'M';
-    const trioIds = ['emerald-gown', 'saffron-organza-dress', 'cobalt-cape-dress'].map((id) => {
-      const item = ALL_ITEMS.find((x) => x.id === id);
-      const v = item.variants.find((vr) => vr.o[0] === size) || item.variants[2];
-      return { id: v.id, quantity: 1 };
+  document.getElementById('rail-prev').addEventListener('click', () => {
+    railTarget = railClamp(railTarget - railCfg.gap * railU * 1.5, 0, railMaxS);
+  });
+  document.getElementById('rail-next').addEventListener('click', () => {
+    railTarget = railClamp(railTarget + railCfg.gap * railU * 1.5, 0, railMaxS);
+  });
+  railProgressEl.addEventListener('click', (e) => {
+    const r = railProgressEl.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+    railTarget = frac * railMaxS;
+  });
+
+  const isTouchRail = window.matchMedia('(hover: none)').matches;
+  if (isTouchRail) railHintEl.textContent = 'Tap a dress · tap again to look closer';
+
+  railPieces.forEach((o, i) => {
+    o.hit.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && !railDrag && !railLoadingAdd) setRailHover(i);
     });
-    await window.RunwayBag.add(trioIds, { bundle: true });
-    window.RunwayBag.openDialog();
+    o.hit.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse' && railHov === i) setRailHover(-1);
+    });
+    o.hit.addEventListener('click', () => {
+      if (railMoved || railLoadingAdd) return;
+      if (isTouchRail && railHov !== i) {
+        setRailHover(i);
+        return;
+      }
+      openRailQV(i);
+    });
   });
+
+  // Hanging Quick-View & Fly-to-Bag
+  function railQvGeom(k) {
+    const mob = window.innerWidth <= 820;
+    if (!mob) {
+      return {
+        s: 0.88 * railU,
+        hx: Math.min(440 * railU, window.innerWidth * 0.34),
+        top: 62 * railU
+      };
+    }
+    const top = 56 * railU;
+    const infoH = railQvInfo ? railQvInfo.offsetHeight : 280;
+    const room = window.innerHeight - infoH - 36 * railU - top;
+    const tallest = Math.max(railCrop('front', k).h, railCrop('back', k).h);
+    return {
+      s: Math.max(0.18 * railU, Math.min(0.46 * railU, room / Math.max(100, tallest))),
+      hx: window.innerWidth / 2,
+      top
+    };
+  }
+
+  function buildRailQvImg(k) {
+    railQvImg.innerHTML = '<div class="rail-face front"></div><div class="rail-face back"></div>';
+    railQvImg.classList.remove('show-back');
+    const { s, hx, top } = railQvGeom(k);
+    const f = railQvImg.children[0];
+    const b = railQvImg.children[1];
+    const c = paintRailFace(f, 'front', k, s);
+    paintRailFace(b, 'back', k, s);
+    b.style.left = f.style.left;
+    railQvImg.style.left = `${hx}px`;
+    railQvImg.style.top = `${top}px`;
+    railQvRod.style.left = `${hx - 0.75}px`;
+    railQvRod.style.top = '0px';
+    railQvRod.style.height = `${top + 4 * railU}px`;
+    return { w: c.w * s, h: c.h * s, left: hx - (c.w * s) / 2, top };
+  }
+
+  function clearRailQvAnims() {
+    railQvImg.getAnimations().forEach((a) => a.cancel());
+  }
+
+  function openRailQV(i) {
+    const o = railPieces[i];
+    const k = o.k;
+    if (railQvIdx >= 0 && railQvIdx !== i) {
+      railPieces[railQvIdx].el.style.visibility = '';
+      railPieces[railQvIdx].front.style.opacity = '';
+    }
+    railQvIdx = i;
+    railQvToken++;
+    clearRailQvAnims();
+
+    document.getElementById('rail-qv-count').textContent = `${i + 1} / ${railPieces.length}`;
+    document.getElementById('rail-qv-name').textContent = o.dress.name;
+    document.getElementById('rail-qv-price').textContent = formatMoney(o.dress.priceNGN);
+    document.getElementById('rail-qv-meta-name').textContent = o.dress.name;
+
+    railQvEl.querySelectorAll('.rail-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.view === 'front'));
+    railQvEl.querySelectorAll('#rail-qv-sizes button').forEach((b, j) => b.classList.toggle('on', j === 1));
+
+    document.body.classList.add('rail-qv-open');
+    railQvEl.setAttribute('aria-hidden', 'false');
+    const box = buildRailQvImg(k);
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const srcEl = o.el.classList.contains('hov') ? o.front : o.side;
+    const src = srcEl.getBoundingClientRect();
+    const hk = parseFloat(railQvImg.style.left);
+    const tp = box.top;
+    const sx = Math.max(0.05, src.height / Math.max(1, box.h));
+    const hookFromX = o.el.getBoundingClientRect().left;
+    const hookFromY = src.top;
+
+    railQvImg.style.transformOrigin = '0 0';
+    railQvImg.style.opacity = '';
+    railQvImg.animate(
+      [
+        { transform: `translate(${hookFromX - hk}px,${hookFromY - tp}px) scale(${sx})`, opacity: 0.6 },
+        { transform: 'none', opacity: 1 }
+      ],
+      { duration: reduced ? 0 : 700, easing: 'cubic-bezier(.22,1,.36,1)' }
+    );
+
+    o.el.style.visibility = 'hidden';
+    setRailHover(-1);
+    railQvEl.querySelectorAll('[data-in]').forEach((el, j) => {
+      el.style.transitionDelay = `${reduced ? 0 : 0.24 + j * 0.045}s`;
+    });
+  }
+
+  function closeRailQV(after, toBag) {
+    if (railQvIdx < 0) {
+      if (after) after();
+      return;
+    }
+    const o = railPieces[railQvIdx];
+    const token = ++railQvToken;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clearRailQvAnims();
+
+    railQvEl.querySelectorAll('[data-in]').forEach((el) => { el.style.transitionDelay = '0s'; });
+    document.body.classList.remove('rail-qv-open');
+    railQvEl.setAttribute('aria-hidden', 'true');
+
+    if (toBag) {
+      railQvImg.innerHTML = '';
+      railQvIdx = -1;
+      o.el.style.visibility = '';
+      if (!reduced) {
+        o.drop.animate(
+          [{ opacity: 0, transform: `translateY(${-24 * railU}px)` }, { opacity: 1, transform: 'none' }],
+          { duration: 520, delay: 260, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }
+        );
+      }
+      o.av += 1.4;
+      if (after) after();
+      return;
+    }
+
+    o.el.style.visibility = '';
+    o.front.style.opacity = '0';
+    const r = o.side.getBoundingClientRect();
+    const hk = parseFloat(railQvImg.style.left) || 0;
+    const tp = parseFloat(railQvImg.style.top) || 0;
+    const curBox = railQvImg.children[0] ? railQvImg.children[0].getBoundingClientRect() : { height: 1 };
+    const sx = Math.max(0.05, r.height / Math.max(1, curBox.height));
+    const hookX = o.el.getBoundingClientRect().left;
+    const hookY = r.top;
+
+    const anim = railQvImg.animate(
+      [
+        { transform: 'none', opacity: 1 },
+        { transform: `translate(${hookX - hk}px,${hookY - tp}px) scale(${sx})`, opacity: 0 }
+      ],
+      { duration: reduced ? 0 : 480, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'forwards' }
+    );
+    const finish = () => {
+      o.front.style.opacity = '';
+      if (token !== railQvToken) return;
+      anim.cancel();
+      railQvImg.innerHTML = '';
+      railQvIdx = -1;
+      if (after) after();
+    };
+    anim.onfinish = finish;
+    anim.oncancel = () => { o.front.style.opacity = ''; };
+  }
+
+  document.getElementById('rail-qv-close').addEventListener('click', () => closeRailQV());
+  railQvEl.querySelector('.rail-qv-backdrop').addEventListener('click', () => closeRailQV());
+  document.getElementById('rail-qv-specs').addEventListener('click', () => {
+    if (railQvIdx < 0) return;
+    const dressId = railPieces[railQvIdx].dress.id;
+    closeRailQV(() => openQuickView(dressId));
+  });
+
+  railQvEl.querySelectorAll('.rail-tabs button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      railQvEl.querySelectorAll('.rail-tabs button').forEach((x) => x.classList.toggle('on', x === btn));
+      const back = btn.dataset.view === 'back';
+      RAIL_LOADED[back ? 'back' : 'front'].then(() => {
+        if (btn.classList.contains('on')) railQvImg.classList.toggle('show-back', back);
+      });
+    });
+  });
+
+  railQvEl.querySelectorAll('#rail-qv-sizes button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      railQvEl.querySelectorAll('#rail-qv-sizes button').forEach((x) => x.classList.toggle('on', x === btn));
+    });
+  });
+
+  document.getElementById('rail-qv-add').addEventListener('click', () => {
+    if (railLoadingAdd || railQvIdx < 0) return;
+    railLoadingAdd = true;
+    const addBtn = document.getElementById('rail-qv-add');
+    const addTxt = document.getElementById('rail-qv-add-txt');
+    addBtn.classList.add('loading');
+    addTxt.textContent = 'Adding...';
+
+    const dress = railPieces[railQvIdx].dress;
+    const selectedSize = document.querySelector('#rail-qv-sizes button.on')?.textContent?.trim() || 'S';
+    const v = dress.variants.find((vr) => vr.o[0] === selectedSize) || dress.variants[1];
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    setTimeout(() => {
+      const face = railQvImg.children[railQvImg.classList.contains('show-back') ? 1 : 0];
+      const fr = face ? face.getBoundingClientRect() : null;
+      let fly = null;
+      if (face && fr && fr.width > 0) {
+        fly = face.cloneNode();
+        fly.className = 'rail-fly';
+        Object.assign(fly.style, {
+          left: `${fr.left}px`,
+          top: `${fr.top}px`,
+          width: `${fr.width}px`,
+          height: `${fr.height}px`
+        });
+        document.body.appendChild(fly);
+      }
+
+      closeRailQV(() => {
+        addBtn.classList.remove('loading');
+        addTxt.textContent = 'Add to bag';
+        railLoadingAdd = false;
+      }, true);
+
+      const land = async () => {
+        if (fly) fly.remove();
+        await window.RunwayBag.add([{ id: v.id, quantity: 1 }]);
+      };
+
+      if (reduced || !fly || !fr) {
+        land();
+        return;
+      }
+
+      const bagBtn = document.getElementById('open-bag');
+      const br = bagBtn.getBoundingClientRect();
+      const endS = Math.max(0.04, (br.height * 1.6) / Math.max(1, fr.height));
+      const dx = br.left + br.width / 2 - (fr.left + fr.width / 2);
+      const dy = br.top + br.height / 2 - (fr.top + fr.height * 0.42);
+
+      const anim = fly.animate(
+        [
+          { transform: 'translate(0,0) scale(1)', opacity: 1 },
+          { transform: `translate(${dx * 0.45}px,${dy * 0.45 - 90 * railU}px) scale(${(1 + endS) * 0.42})`, opacity: 1, offset: 0.45 },
+          { transform: `translate(${dx}px,${dy}px) scale(${endS})`, opacity: 0.35 }
+        ],
+        { duration: 820, easing: 'cubic-bezier(.55,.05,.35,1)', fill: 'forwards' }
+      );
+      anim.onfinish = land;
+    }, reduced ? 0 : 750);
+  });
+
+  function runRailIntro() {
+    if (railStartedIntro) return;
+    railStartedIntro = true;
+    railSection.classList.remove('is-loading');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const easeDrop = 'cubic-bezier(.2,.9,.3,1)';
+    railPieces.forEach((o, i) => {
+      o.drop.animate(
+        [{ transform: `translateY(${-42 * railU}px)`, opacity: 0, filter: 'blur(6px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }],
+        { duration: 600, delay: i * 50, easing: easeDrop, fill: 'backwards' }
+      );
+      setTimeout(() => { o.av += (i % 2 ? 1 : -1) * 1.5; }, i * 50 + 360);
+    });
+    railSection.querySelectorAll('.rail-headline .w').forEach((w, i) => {
+      w.animate(
+        [{ filter: 'blur(12px)', opacity: 0, transform: `translateY(${6 * railU}px)` }, { filter: 'blur(0)', opacity: 1, transform: 'none' }],
+        { duration: 760, delay: 40 + i * 100, easing: 'cubic-bezier(.25,.8,.3,1)', fill: 'backwards' }
+      );
+    });
+    ['.rail-foot-left', '.rail-nav-cluster', '.rail-foot-right'].forEach((sel, i) => {
+      const el = railSection.querySelector(sel);
+      if (el) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 500 + i * 80, easing: 'ease-out', fill: 'backwards' });
+    });
+  }
+
+  railLayout();
+  railBounds();
+  requestAnimationFrame(railFrame);
+
+  if ('IntersectionObserver' in window) {
+    const railObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        railVisible = entry.isIntersecting;
+        if (entry.isIntersecting && !railStartedIntro) {
+          Promise.all([document.fonts.ready, RAIL_LOADED.side, RAIL_LOADED.front]).then(runRailIntro);
+        }
+      });
+    }, { threshold: 0.08 });
+    railObs.observe(railSection);
+  } else {
+    railVisible = true;
+    Promise.all([document.fonts.ready, RAIL_LOADED.side, RAIL_LOADED.front]).then(runRailIntro);
+  }
+  setTimeout(runRailIntro, 2400);
 
   // 7. Section 5: Dual-Layer Woven Heritage Spotlight
   const spotlightStage = document.getElementById('spotlight-stage');
@@ -2209,7 +2901,10 @@
       if (isAll) {
         if (idx < 2) spanClass = 'is-featured';
         else if (idx < 6) spanClass = 'is-quarter';
+      } else if (basePool.length === 8) {
+        spanClass = 'is-quarter';
       }
+      const subtitle = (LOOKS[item.lookIdx] && LOOKS[item.lookIdx].name) || item.lookName || 'Atelier Rail';
       return `
         <article class="piece-card ${spanClass}" data-piece-id="${item.id}" tabindex="0" role="button" aria-label="Inspect ${item.name}">
           <div class="piece-thumb">
@@ -2219,7 +2914,7 @@
             <h3>${item.name}</h3>
             <span class="piece-price" data-price-ngn="${item.priceNGN}">${formatMoney(item.priceNGN)}</span>
           </div>
-          <p class="piece-subtitle">${LOOKS[item.lookIdx].name}</p>
+          <p class="piece-subtitle">${subtitle}</p>
         </article>
       `;
     }).join('');
@@ -2252,8 +2947,7 @@
       const ngn = Number(el.dataset.priceNgn);
       if (Number.isFinite(ngn)) el.textContent = formatMoney(ngn);
     });
-    updateDisassemblyStep(state.disStep);
-    renderBundleDrawer();
+    syncRailCurrency();
     renderCollection();
     window.RunwayBag.render();
     if (state.quickViewId) {
@@ -2330,7 +3024,10 @@
   });
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !quickViewModal.hidden) closeQuickView();
+    if (e.key === 'Escape') {
+      if (document.body.classList.contains('rail-qv-open')) closeRailQV();
+      else if (!quickViewModal.hidden) closeQuickView();
+    }
   });
 
   const footerWordEl = document.getElementById('giant-footer-wordmark');
@@ -2355,50 +3052,29 @@
   sizeFooterWord();
   document.fonts.ready.then(sizeFooterWord);
 
-  // 10. Unified 60fps Scroll Engine (Filmstrip Velocity Skew + Pinned Disassembly)
+  // 10. Unified 60fps Scroll Engine (Filmstrip Scroll Glide + Interactive Offset)
   let ticking = false;
-  let lastScrollY = window.scrollY;
-  let currentSkew = 0;
 
   function onScrollFrame() {
     ticking = false;
-    const scrollY = window.scrollY;
     const vh = window.innerHeight;
     const vw = window.innerWidth;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const dy = scrollY - lastScrollY;
-    lastScrollY = scrollY;
 
     if (vw <= 960) {
+      filmScrollX = 0;
       filmstripTrack.style.transform = '';
       filmstripBgWord.style.setProperty('--bg-word-x', '0px');
+      const ms = Math.max(0, filmstripTrack.scrollWidth - filmstripTrack.clientWidth);
+      updateFilmUI(filmstripTrack.scrollLeft, ms);
       return;
     }
 
-    // Horizontal Filmstrip translation + velocity skew
     const fRect = filmstripSection.getBoundingClientRect();
     const fTravel = Math.max(1, filmstripSection.offsetHeight - vh + 88);
     const fp = Math.max(0, Math.min(1, (-fRect.top + 88) / fTravel));
-    const maxShift = Math.max(0, filmstripTrack.scrollWidth - vw + 48);
-
-    if (reduced) {
-      currentSkew = 0;
-      filmstripTrack.style.transform = `translate3d(${(-fp * maxShift).toFixed(1)}px, 0, 0)`;
-    } else {
-      const targetSkew = Math.max(-4.5, Math.min(4.5, dy * -0.09));
-      currentSkew += (targetSkew - currentSkew) * 0.35;
-      if (Math.abs(currentSkew) < 0.05) currentSkew = 0;
-      filmstripTrack.style.transform = `translate3d(${(-fp * maxShift).toFixed(1)}px, 0, 0) skewX(${currentSkew.toFixed(2)}deg)`;
-    }
-    filmstripBgWord.style.setProperty('--bg-word-x', `${(-fp * 280).toFixed(1)}px`);
-
-    // Pinned Disassembly
-    const dRect = disassemblySection.getBoundingClientRect();
-    const dTravel = Math.max(1, disassemblySection.offsetHeight - vh + 88);
-    const dp = Math.max(0, Math.min(1, (-dRect.top + 88) / dTravel));
-    const stepIdx = dp < 0.24 ? 0 : dp < 0.52 ? 1 : dp < 0.78 ? 2 : 3;
-    updateDisassemblyStep(stepIdx);
+    const maxShift = filmMaxShift();
+    filmScrollX = fp * maxShift;
+    kickFilmLoop();
   }
 
   window.addEventListener('scroll', () => {
@@ -2410,12 +3086,11 @@
 
   window.addEventListener('resize', () => {
     sizeFooterWord();
+    railLayout();
     onScrollFrame();
   }, { passive: true });
 
   renderFilmstrip();
-  updateDisassemblyStep(0);
-  renderBundleDrawer();
   renderCollection();
   onScrollFrame();
 })();
