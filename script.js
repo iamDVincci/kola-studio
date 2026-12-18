@@ -2,48 +2,115 @@
   'use strict';
 
   const CURRENCY_CONFIG = {
-    NGN: { symbol: '₦', rate: 1, decimals: 0 },
-    USD: { symbol: '$', rate: 1 / 1550, decimals: 0 },
-    EUR: { symbol: '€', rate: 1 / 1680, decimals: 0 }
+    NGN: { symbol: '₦', rate: 1 },
+    USD: { symbol: '$', rate: 1 / 1550 },
+    EUR: { symbol: '€', rate: 1 / 1680 }
   };
 
-  const SHIPPING_NGN = {
-    lagos: 8500,
-    intl: 62000
-  };
+  const SHIPPING_NGN = { lagos: 8500, intl: 62000 };
 
-  const DISASSEMBLY_DATA = [
+  const DISASSEMBLY_STEPS = [
     {
       title: 'Sculpted Indigo Trench',
-      desc: 'Cut from crisp double-faced indigo silk resist-dyed in Abeokuta and finished with hand-felled Parisian storm lapels.',
-      weight: '340 gsm raw adire silk',
+      desc: 'Double-faced indigo silk resist-dyed in Abeokuta and finished with hand-felled Parisian storm lapels.',
       origin: 'Victoria Island & Le Marais',
-      cut: 'Dropped shoulder gusset with internal storm belt',
-      pieceId: 'indigo-trench'
+      priceNGN: 485000,
+      pieceId: 'indigo-trench',
+      c1Name: 'Storm lapels & shoulder gusset',
+      c1Note: 'Hand-basted canvas collar holding crisp drape across movement',
+      c2Name: 'Concealed storm placket',
+      c2Note: 'Matte horn closures recessed beneath 340 gsm raw adire silk',
+      p1: 'M 390 155 L 285 155 L 245 190',
+      p2: 'M 390 365 L 290 365 L 255 395'
     },
     {
       title: 'Bone Linen Tailoring',
-      desc: 'Unlined architectural double-breasted suit tailored in breathable Nigerian-spun heavy flax for warm coastal climates.',
-      weight: '390 gsm dense unbleached linen',
+      desc: 'Unlined architectural double-breasted suit tailored in breathable Nigerian-spun heavy flax.',
       origin: 'Lagos pattern room',
-      cut: 'Extended peak lapel and wide double-pleated trouser',
-      pieceId: 'bone-linen-suit'
+      priceNGN: 420000,
+      pieceId: 'bone-linen-suit',
+      c1Name: 'Extended peak lapel',
+      c1Note: 'Cut wide to frame collarbones while staying breathable in coastal heat',
+      c2Name: 'Double-pleated drape',
+      c2Note: '390 gsm unbleached flax holding sharp trouser crease line',
+      p1: 'M 390 175 L 275 175 L 235 210',
+      p2: 'M 390 420 L 280 420 L 238 455'
     },
     {
       title: 'Vermilion Wool Cape',
       desc: 'Sculptural brushed virgin wool cape engineered with concealed side-seam slits and horn closures.',
-      weight: '520 gsm double-faced merino wool',
-      origin: 'Paris atelier',
-      cut: 'A-line architectural drape over structured shoulder yoke',
-      pieceId: 'vermilion-cape'
+      origin: 'Le Marais, Paris atelier',
+      priceNGN: 540000,
+      pieceId: 'vermilion-cape',
+      c1Name: 'Architectural shoulder yoke',
+      c1Note: 'Internal canvas bridge shaping the A-line vermilion drape',
+      c2Name: 'Concealed armwelt slits',
+      c2Note: 'Hand-bound edge channels engineered for fluid layering',
+      p1: 'M 390 145 L 290 145 L 255 180',
+      p2: 'M 390 330 L 270 330 L 220 355'
+    }
+  ];
+
+  // Ripe 17-point smoothstep differential-parallax wipe curve
+  const WIPE_CURVE = [
+    [0, 0], [0.031, 0.006], [0.134, 0.012], [0.206, 0.023], [0.278, 0.047],
+    [0.34, 0.07], [0.412, 0.105], [0.485, 0.158], [0.546, 0.246], [0.583, 0.55],
+    [0.62, 0.825], [0.69, 0.9], [0.79, 0.94], [0.85, 0.956], [0.93, 0.975], [1, 1]
+  ];
+
+  function sampleWipe(t) {
+    for (let i = 0; i < WIPE_CURVE.length - 1; i++) {
+      const [t0, v0] = WIPE_CURVE[i];
+      const [t1, v1] = WIPE_CURVE[i + 1];
+      if (t >= t0 && t <= t1) {
+        const u = (t - t0) / (t1 - t0);
+        const s = u * u * (3 - 2 * u);
+        return v0 + (v1 - v0) * s;
+      }
+    }
+    return 1;
+  }
+
+  const CHROMATIC_LOOKS = [
+    {
+      word: 'INDIGO',
+      bg: '#172138',
+      ink: '#F5F3EE',
+      btnBg: '#F5F3EE',
+      btnInk: '#172138',
+      hero: './assets/hero-runway-coat.jpg',
+      frags: ['./assets/textile-asooke-macro.jpg', './assets/atelier-portrait-dark.jpg', './assets/hero-runway-coat.jpg'],
+      note: 'Indigo resist-dyed silk · Abeokuta dye pits · Soft architectural drape'
     },
     {
-      title: 'Obsidian Pleated Column',
-      desc: 'Permanent knife-pleated evening silhouette anchored by an architectural high collar and raw silk hem binding.',
-      weight: '280 gsm pleated silk georgette',
-      origin: 'Victoria Island & Le Marais',
-      cut: 'Full-length fluted column with concealed side zip',
-      pieceId: 'obsidian-column'
+      word: 'ALABASTER',
+      bg: '#E3DCCB',
+      ink: '#171512',
+      btnBg: '#171512',
+      btnInk: '#F5F3EE',
+      hero: './assets/look-ivory-tailoring.jpg',
+      frags: ['./assets/look-ivory-tailoring.jpg', './assets/textile-asooke-macro.jpg', './assets/look-ivory-tailoring.jpg'],
+      note: 'Heavy unbleached linen · Lagos pattern room · Crisp bone structure'
+    },
+    {
+      word: 'VERMILION',
+      bg: '#741C16',
+      ink: '#FFF7F0',
+      btnBg: '#FFF7F0',
+      btnInk: '#741C16',
+      hero: './assets/look-vermilion-cape.jpg',
+      frags: ['./assets/textile-asooke-macro.jpg', './assets/look-vermilion-cape.jpg', './assets/atelier-portrait-dark.jpg'],
+      note: 'Brushed virgin wool · Le Marais atelier · Saturated mineral pigment'
+    },
+    {
+      word: 'OBSIDIAN',
+      bg: '#111216',
+      ink: '#F5F3EE',
+      btnBg: '#F5F3EE',
+      btnInk: '#111216',
+      hero: './assets/look-obsidian-pleats.jpg',
+      frags: ['./assets/atelier-portrait-dark.jpg', './assets/look-obsidian-pleats.jpg', './assets/textile-asooke-macro.jpg'],
+      note: 'Permanent knife-pleated silk georgette · Deep charcoal shadow finish'
     }
   ];
 
@@ -172,7 +239,9 @@
   const state = {
     currency: 'NGN',
     category: 'all',
-    activeDisassembly: 0,
+    disStep: 0,
+    chromIdx: 0,
+    chromBusy: false,
     runwayIndex: 0,
     shippingTier: 'lagos',
     bag: loadBag(),
@@ -181,7 +250,7 @@
 
   function loadBag() {
     try {
-      const raw = localStorage.getItem('kola_bag_v1');
+      const raw = localStorage.getItem('kola_bag_v2');
       return raw ? JSON.parse(raw) : [];
     } catch {
       return [];
@@ -190,151 +259,302 @@
 
   function saveBag() {
     try {
-      localStorage.setItem('kola_bag_v1', JSON.stringify(state.bag));
+      localStorage.setItem('kola_bag_v2', JSON.stringify(state.bag));
     } catch {
-      // Ignore storage errors in restricted environments
+      // Ignore storage errors
     }
   }
 
   function formatMoney(ngnAmount) {
     const cfg = CURRENCY_CONFIG[state.currency];
-    const converted = Math.round(ngnAmount * cfg.rate);
-    return cfg.symbol + converted.toLocaleString('en-US');
+    return cfg.symbol + Math.round(ngnAmount * cfg.rate).toLocaleString('en-US');
   }
 
-  // DOM References
-  const siteHeader = document.getElementById('site-header');
-  const heroStage = document.getElementById('hero-stage');
-  const heroBackdropType = document.getElementById('hero-backdrop-type');
-  const heroVisualLayer = document.getElementById('hero-visual-layer');
+  // Optical Hero & Footer Backdrop Typography Sizing (Coralux measureWord)
+  const heroWordEl = document.getElementById('hero-backdrop-word');
+  const footerWordEl = document.querySelector('.giant-footer-wordmark');
+  function fitWordToContainer(el, text, ratio, maxPx, minPx, letterSpacing) {
+    if (!el) return;
+    const m = document.createElement('div');
+    m.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;white-space:nowrap;font:800 100px/0.85 Syne,sans-serif;letter-spacing:${letterSpacing}`;
+    m.textContent = text;
+    document.body.append(m);
+    const wRatio = m.getBoundingClientRect().width / 100;
+    m.remove();
+    const targetW = (el.parentElement ? el.parentElement.clientWidth : window.innerWidth) * ratio;
+    const fitW = targetW / Math.max(1, wRatio);
+    el.style.fontSize = `${Math.max(minPx, Math.min(fitW, maxPx))}px`;
+  }
+  function sizeHeroWord() {
+    fitWordToContainer(heroWordEl, 'LAGOS / PARIS', 0.94, 220, 40, '-0.055em');
+    fitWordToContainer(footerWordEl, 'KÓLÀ STUDIO', 0.96, 170, 26, '-0.05em');
+  }
+  sizeHeroWord();
+  document.fonts.ready.then(sizeHeroWord);
+
+  // Beat 02: Nullform Sticky Garment Disassembly + Leader Lines
   const disassemblySection = document.getElementById('disassembly');
-  const stagePlates = Array.from(document.querySelectorAll('.stage-plate.is-wipe'));
-  const glassPaneBar = document.getElementById('glass-pane-bar');
-  const disRadios = Array.from(document.querySelectorAll('input[name="disassembly-step"]'));
-  const disTitle = document.getElementById('dis-title');
-  const disDesc = document.getElementById('dis-desc');
-  const disWeight = document.getElementById('dis-weight');
-  const disOrigin = document.getElementById('dis-origin');
-  const disCut = document.getElementById('dis-cut');
-  const disInspectBtn = document.getElementById('dis-inspect-btn');
+  const disPlates = Array.from(document.querySelectorAll('.dis-plate'));
+  const stepRadios = Array.from(document.querySelectorAll('input[name="dis-step"]'));
+  const leaderP1 = document.getElementById('leader-path-1');
+  const leaderP2 = document.getElementById('leader-path-2');
+  const leaderD1 = document.getElementById('leader-dot-1');
+  const leaderD2 = document.getElementById('leader-dot-2');
 
-  const runwayTrack = document.getElementById('runway-track');
-  const runwayStage = document.getElementById('runway-stage');
-  const lookName = document.getElementById('look-name');
-  const lookPrice = document.getElementById('look-price');
-  const lookSummary = document.getElementById('look-summary');
-  const lookGarments = document.getElementById('look-garments');
-  const addLookBtn = document.getElementById('add-look-btn');
+  function updateDisassemblyStep(stepIdx) {
+    if (state.disStep === stepIdx && disassemblySection.dataset.step === String(stepIdx)) return;
+    state.disStep = stepIdx;
+    disassemblySection.dataset.step = String(stepIdx);
+    stepRadios.forEach((r, i) => { r.checked = i === stepIdx; });
 
-  const spotlightStage = document.getElementById('spotlight-stage');
-  const spotlightSlider = document.getElementById('spotlight-slider');
+    const visualIdx = Math.min(2, stepIdx);
+    disPlates.forEach((p, idx) => p.classList.toggle('is-active', idx === visualIdx));
 
-  const collectionGrid = document.getElementById('collection-grid');
-  const quickViewModal = document.getElementById('quickview-modal');
-  const qvClose = document.getElementById('qv-close');
-  const qvImg = document.getElementById('qv-img');
-  const qvTitle = document.getElementById('qv-title');
-  const qvPrice = document.getElementById('qv-price');
-  const qvDesc = document.getElementById('qv-desc');
-  const qvMaterial = document.getElementById('qv-material');
-  const qvOrigin = document.getElementById('qv-origin');
-  const qvCare = document.getElementById('qv-care');
-  const qvAddBtn = document.getElementById('qv-add-btn');
-
-  const bagDrawer = document.getElementById('bag-drawer');
-  const openBagBtn = document.getElementById('open-bag-btn');
-  const closeBagBtn = document.getElementById('close-bag-btn');
-  const bagCountEl = document.getElementById('bag-count');
-  const bagItemsEl = document.getElementById('bag-items');
-  const bagShippingEl = document.getElementById('bag-shipping');
-  const bagTotalEl = document.getElementById('bag-total');
-  const checkoutBtn = document.getElementById('checkout-btn');
-  const checkoutStatus = document.getElementById('checkout-status');
-
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
-
-  // Disassembly UI update
-  function updateDisassemblyCopy(index) {
-    if (state.activeDisassembly === index) return;
-    state.activeDisassembly = index;
-    const item = DISASSEMBLY_DATA[index];
-    disTitle.textContent = item.title;
-    disDesc.textContent = item.desc;
-    disWeight.textContent = item.weight;
-    disOrigin.textContent = item.origin;
-    disCut.textContent = item.cut;
-    disRadios.forEach((r, i) => {
-      r.checked = i === index;
-    });
+    if (stepIdx < 3) {
+      const d = DISASSEMBLY_STEPS[stepIdx];
+      document.getElementById('dis-title').textContent = d.title;
+      document.getElementById('dis-desc').textContent = d.desc;
+      document.getElementById('dis-origin').textContent = d.origin;
+      document.getElementById('dis-price').textContent = formatMoney(d.priceNGN);
+      document.getElementById('callout-1-name').textContent = d.c1Name;
+      document.getElementById('callout-1-note').textContent = d.c1Note;
+      document.getElementById('callout-2-name').textContent = d.c2Name;
+      document.getElementById('callout-2-note').textContent = d.c2Note;
+      leaderP1.setAttribute('d', d.p1);
+      leaderP2.setAttribute('d', d.p2);
+      const end1 = d.p1.split(' ').slice(-2);
+      const end2 = d.p2.split(' ').slice(-2);
+      leaderD1.setAttribute('cx', end1[0]);
+      leaderD1.setAttribute('cy', end1[1]);
+      leaderD2.setAttribute('cx', end2[0]);
+      leaderD2.setAttribute('cy', end2[1]);
+    }
+    renderBundleDrawer();
   }
 
-  function setDisassemblyPlateManual(index) {
-    updateDisassemblyCopy(index);
-    stagePlates.forEach((plate, idx) => {
-      const plateIndex = idx + 1;
-      plate.style.clipPath = index >= plateIndex ? 'inset(0 0 0 0%)' : 'inset(0 0 0 100%)';
-    });
-    if (glassPaneBar) glassPaneBar.style.opacity = '0';
+  function renderBundleDrawer() {
+    const bundleItems = [
+      { id: 'indigo-trench', title: 'Sculpted Indigo Adire Trench', priceNGN: 485000 },
+      { id: 'bone-linen-suit', title: 'Bone Linen Double-Breasted Suit', priceNGN: 420000 },
+      { id: 'vermilion-cape', title: 'Vermilion Structured Wool Cape', priceNGN: 540000 }
+    ];
+    const rawTotal = bundleItems.reduce((s, x) => s + x.priceNGN, 0);
+    const discounted = Math.round(rawTotal * 0.9);
+    document.getElementById('bundle-items').innerHTML = bundleItems.map((it) => `
+      <div class="bundle-item-row">
+        <span>${it.title}</span>
+        <span class="tabular-val">${formatMoney(it.priceNGN)}</span>
+      </div>
+    `).join('');
+    document.getElementById('bundle-strike').textContent = formatMoney(rawTotal);
+    document.getElementById('bundle-final').textContent = formatMoney(discounted);
   }
 
-  disRadios.forEach((radio) => {
+  stepRadios.forEach((radio) => {
     radio.addEventListener('change', (e) => {
       const idx = Number(e.target.value);
-      const isDesktopSticky = window.innerWidth > 900 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (isDesktopSticky) {
+      const isSticky = window.innerWidth > 900 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isSticky) {
         const rect = disassemblySection.getBoundingClientRect();
-        const sectionTop = rect.top + window.scrollY;
-        const maxTravel = Math.max(1, disassemblySection.offsetHeight - window.innerHeight);
-        const targetProgress = idx === 0 ? 0.02 : (idx / 3) * 0.96;
-        window.scrollTo({ top: sectionTop + maxTravel * targetProgress, behavior: 'smooth' });
+        const top = rect.top + window.scrollY;
+        const travel = Math.max(1, disassemblySection.offsetHeight - window.innerHeight);
+        const target = idx === 0 ? 0.02 : (idx / 3) * 0.95;
+        window.scrollTo({ top: top + travel * target, behavior: 'smooth' });
       } else {
-        setDisassemblyPlateManual(idx);
+        updateDisassemblyStep(idx);
       }
     });
   });
 
-  disInspectBtn.addEventListener('click', () => {
-    const pieceId = DISASSEMBLY_DATA[state.activeDisassembly].pieceId;
+  document.getElementById('dis-inspect-btn').addEventListener('click', () => {
+    const pieceId = DISASSEMBLY_STEPS[Math.min(2, state.disStep)].pieceId;
     openQuickView(pieceId);
   });
 
-  // Runway Carousel
+  document.getElementById('add-bundle-btn').addEventListener('click', () => {
+    const size = document.querySelector('input[name="bundle-size"]:checked')?.value || 'M';
+    ['indigo-trench', 'bone-linen-suit', 'vermilion-cape'].forEach((id) => {
+      const item = CATALOG.find((c) => c.id === id);
+      if (item) addToBag(item.id, `${item.title} (Bundle 10% off)`, Math.round(item.priceNGN * 0.9), size, item.image);
+    });
+    openBagDrawer();
+  });
+
+  // Beat 03: Ripe 17-Point Smoothstep Chromatic Lookbook Switcher
+  const chromStage = document.getElementById('chromatic-stage');
+  const chromDeckA = document.getElementById('chrom-deck-a');
+  const chromDeckB = document.getElementById('chrom-deck-b');
+  const chromTabs = Array.from(document.querySelectorAll('.chrom-tab'));
+  const chromNote = document.getElementById('chrom-note');
+
+  function buildChromSlideHTML(look) {
+    const fontPx = Math.max(54, Math.min(window.innerWidth * 0.16, 220));
+    return `
+      <p class="chrom-bg-word" style="font-size:${fontPx}px">${look.word}</p>
+      <figure class="chrom-frag frag-1 chamfer-frame"><img src="${look.frags[0]}" alt="" loading="lazy"></figure>
+      <figure class="chrom-frag frag-2 chamfer-frame"><img src="${look.frags[1]}" alt="" loading="lazy"></figure>
+      <figure class="chrom-frag frag-3 chamfer-frame"><img src="${look.frags[2]}" alt="" loading="lazy"></figure>
+      <figure class="chrom-hero-plate chamfer-frame"><img src="${look.hero}" alt="${look.word} silhouette"></figure>
+    `;
+  }
+
+  function applyChromTheme(look) {
+    chromStage.style.backgroundColor = look.bg;
+    chromStage.style.color = look.ink;
+    chromStage.style.setProperty('--chrom-btn-bg', look.btnBg);
+    chromStage.style.setProperty('--chrom-btn-ink', look.btnInk);
+    chromNote.textContent = look.note;
+    chromTabs.forEach((tab, i) => {
+      const active = i === state.chromIdx;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function setChromatic(nextIdx, dir = 1) {
+    if (state.chromBusy || nextIdx === state.chromIdx) return;
+    const targetLook = CHROMATIC_LOOKS[nextIdx];
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    state.chromIdx = nextIdx;
+    applyChromTheme(targetLook);
+
+    if (reduced) {
+      chromDeckA.innerHTML = buildChromSlideHTML(targetLook);
+      return;
+    }
+
+    state.chromBusy = true;
+    chromDeckB.innerHTML = buildChromSlideHTML(targetLook);
+    chromDeckB.style.opacity = '1';
+    chromDeckB.style.zIndex = '2';
+    chromDeckA.style.zIndex = '4';
+
+    const outWord = chromDeckA.querySelector('.chrom-bg-word');
+    const outHero = chromDeckA.querySelector('.chrom-hero-plate');
+    const inWord = chromDeckB.querySelector('.chrom-bg-word');
+    const inHero = chromDeckB.querySelector('.chrom-hero-plate');
+    const inFrags = Array.from(chromDeckB.querySelectorAll('.chrom-frag'));
+
+    const startTime = performance.now();
+    const duration = 970;
+
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const frac = sampleWipe(t);
+      const cutPct = (frac * 100).toFixed(2);
+
+      // Clip outgoing slide from directional edge
+      chromDeckA.style.clipPath = dir >= 0
+        ? `inset(0 ${cutPct}% 0 0)`
+        : `inset(0 0 0 ${cutPct}%)`;
+
+      // Outgoing 14% counter-drift
+      const outShift = (-dir * 14 * frac).toFixed(2);
+      if (outHero) outHero.style.transform = `translate3d(${outShift}%, 0, 0)`;
+      if (outWord) outWord.style.transform = `translate3d(${(-dir * 22 * frac).toFixed(2)}%, 0, 0)`;
+
+      // Incoming differential parallax decay (.50 -> .92)
+      const rem = Math.max(0, Math.min(1, (0.92 - t) / 0.42));
+      const sq = rem * rem;
+      if (inWord) inWord.style.transform = `translate3d(${(dir * 40 * sq).toFixed(2)}%, 0, 0)`;
+      if (inHero) inHero.style.transform = `translate3d(${(dir * 15 * sq).toFixed(2)}%, 0, 0)`;
+      inFrags.forEach((f) => {
+        f.style.transform = `translate3d(${(dir * 55 * sq).toFixed(2)}%, 0, 0)`;
+      });
+
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        chromDeckA.innerHTML = buildChromSlideHTML(targetLook);
+        chromDeckA.style.clipPath = '';
+        chromDeckB.style.opacity = '0';
+        chromDeckB.innerHTML = '';
+        state.chromBusy = false;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  chromDeckA.innerHTML = buildChromSlideHTML(CHROMATIC_LOOKS[0]);
+  applyChromTheme(CHROMATIC_LOOKS[0]);
+
+  chromTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = Number(tab.dataset.chrom);
+      setChromatic(idx, idx > state.chromIdx ? 1 : -1);
+    });
+  });
+
+  document.getElementById('chrom-prev').addEventListener('click', () => {
+    setChromatic((state.chromIdx - 1 + CHROMATIC_LOOKS.length) % CHROMATIC_LOOKS.length, -1);
+  });
+  document.getElementById('chrom-next').addEventListener('click', () => {
+    setChromatic((state.chromIdx + 1) % CHROMATIC_LOOKS.length, 1);
+  });
+
+  let chromTouchX = null;
+  chromStage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    chromTouchX = e.clientX;
+  });
+  chromStage.addEventListener('pointerup', (e) => {
+    if (chromTouchX === null) return;
+    const dx = e.clientX - chromTouchX;
+    chromTouchX = null;
+    if (Math.abs(dx) > 45) {
+      if (dx < 0) setChromatic((state.chromIdx + 1) % CHROMATIC_LOOKS.length, 1);
+      else setChromatic((state.chromIdx - 1 + CHROMATIC_LOOKS.length) % CHROMATIC_LOOKS.length, -1);
+    }
+  });
+
+  // Beat 04: Aster 3D Perspective Runway Carousel
+  const runwayTrack = document.getElementById('runway-track');
+  const runwayStage = document.getElementById('runway-stage');
+  const runwayCounter = document.getElementById('runway-counter');
+
   function renderRunway() {
     runwayTrack.innerHTML = RUNWAY_LOOKS.map((look, i) => `
-      <article class="runway-slide ${i === state.runwayIndex ? 'is-active' : ''}" data-runway-idx="${i}">
-        <img src="${look.image}" alt="${look.name}" loading="lazy">
-        <p class="runway-slide-caption">${look.name}</p>
+      <article class="p-slide" data-runway-idx="${i}" tabindex="0" role="button" aria-label="Select ${look.name}">
+        <figure class="chamfer-frame">
+          <img src="${look.image}" alt="${look.name}" loading="lazy">
+        </figure>
       </article>
     `).join('');
 
-    runwayTrack.querySelectorAll('.runway-slide').forEach((slide) => {
-      slide.addEventListener('click', () => {
+    runwayTrack.querySelectorAll('.p-slide').forEach((slide) => {
+      const selectSlide = () => {
         state.runwayIndex = Number(slide.dataset.runwayIdx);
         updateRunwayUI();
+      };
+      slide.addEventListener('click', selectSlide);
+      slide.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectSlide();
+        }
       });
     });
     updateRunwayUI();
   }
 
   function updateRunwayUI() {
-    const slides = Array.from(runwayTrack.querySelectorAll('.runway-slide'));
+    const n = RUNWAY_LOOKS.length;
+    const slides = Array.from(runwayTrack.querySelectorAll('.p-slide'));
     slides.forEach((slide, i) => {
-      slide.classList.toggle('is-active', i === state.runwayIndex);
+      let diff = (i - state.runwayIndex + n) % n;
+      if (diff === 0) slide.dataset.rel = '0';
+      else if (diff === 1) slide.dataset.rel = '1';
+      else if (diff === n - 1) slide.dataset.rel = '-1';
+      else slide.dataset.rel = 'far';
     });
 
-    const activeSlide = slides[state.runwayIndex];
-    if (activeSlide) {
-      const offset = activeSlide.offsetLeft;
-      runwayTrack.style.transform = `translate3d(-${offset}px, 0, 0)`;
-    }
-
+    runwayCounter.textContent = `${state.runwayIndex + 1} / ${n}`;
     const look = RUNWAY_LOOKS[state.runwayIndex];
     const totalLookPrice = look.items.reduce((sum, item) => sum + item.priceNGN, 0);
-    lookName.textContent = look.name;
-    lookPrice.textContent = formatMoney(totalLookPrice);
-    lookSummary.textContent = look.summary;
-    lookGarments.innerHTML = look.items.map((item) => `
+    document.getElementById('look-name').textContent = look.name;
+    document.getElementById('look-price').textContent = formatMoney(totalLookPrice);
+    document.getElementById('look-summary').textContent = look.summary;
+    document.getElementById('look-garments').innerHTML = look.items.map((item) => `
       <div class="look-garment-item">
         <span>${item.title}</span>
         <span>${formatMoney(item.priceNGN)}</span>
@@ -346,12 +566,10 @@
     state.runwayIndex = (state.runwayIndex - 1 + RUNWAY_LOOKS.length) % RUNWAY_LOOKS.length;
     updateRunwayUI();
   });
-
   document.getElementById('runway-next').addEventListener('click', () => {
     state.runwayIndex = (state.runwayIndex + 1) % RUNWAY_LOOKS.length;
     updateRunwayUI();
   });
-
   runwayStage.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') {
       state.runwayIndex = (state.runwayIndex + 1) % RUNWAY_LOOKS.length;
@@ -362,23 +580,19 @@
     }
   });
 
-  addLookBtn.addEventListener('click', () => {
+  document.getElementById('add-look-btn').addEventListener('click', () => {
     const selectedSize = document.querySelector('input[name="runway-size"]:checked')?.value || 'M';
     const look = RUNWAY_LOOKS[state.runwayIndex];
     look.items.forEach((item) => {
       const catItem = CATALOG.find((c) => c.id === item.id);
-      addToBag(
-        item.id,
-        item.title,
-        item.priceNGN,
-        selectedSize,
-        catItem ? catItem.image : look.image
-      );
+      addToBag(item.id, item.title, item.priceNGN, selectedSize, catItem ? catItem.image : look.image);
     });
     openBagDrawer();
   });
 
-  // Spotlight Dual-Layer Textile Reveal
+  // Beat 05: Cursor-Spotlight Dual-Layer Textile Reveal
+  const spotlightStage = document.getElementById('spotlight-stage');
+  const spotlightSlider = document.getElementById('spotlight-slider');
   let spotlightRaf = null;
   spotlightStage.addEventListener('pointermove', (e) => {
     const rect = spotlightStage.getBoundingClientRect();
@@ -391,7 +605,6 @@
       spotlightStage.style.setProperty('--mr', '165px');
     });
   });
-
   spotlightSlider.addEventListener('input', (e) => {
     const val = Number(e.target.value);
     spotlightStage.style.setProperty('--mx', `${val}%`);
@@ -399,12 +612,19 @@
     spotlightStage.style.setProperty('--mr', `${110 + val * 1.4}px`);
   });
 
-  // Collection Grid
+  // Beat 06: Collection Archive + Quick View + Bag
+  const collectionGrid = document.getElementById('collection-grid');
+  const quickViewModal = document.getElementById('quickview-modal');
+  const bagDrawer = document.getElementById('bag-drawer');
+  const openBagBtn = document.getElementById('open-bag-btn');
+  const bagCountEl = document.getElementById('bag-count');
+
   function renderCollection() {
     const items = CATALOG.filter((item) => state.category === 'all' || item.category === state.category);
+    const isAll = state.category === 'all';
     collectionGrid.innerHTML = items.map((item) => `
-      <article class="piece-card ${item.featured && state.category === 'all' ? 'is-featured' : ''}" data-piece-id="${item.id}" tabindex="0" role="button" aria-label="Inspect ${item.title}">
-        <div class="piece-thumb">
+      <article class="piece-card ${isAll ? (item.featured ? 'is-featured' : '') : 'is-category-view'}" data-piece-id="${item.id}" tabindex="0" role="button" aria-label="Inspect ${item.title}">
+        <div class="piece-thumb chamfer-frame">
           <img src="${item.image}" alt="${item.title}" loading="lazy">
         </div>
         <div class="piece-meta-row">
@@ -437,29 +657,30 @@
   document.querySelectorAll('input[name="currency"]').forEach((input) => {
     input.addEventListener('change', (e) => {
       state.currency = e.target.value;
+      updateDisassemblyStep(state.disStep);
+      renderBundleDrawer();
       updateRunwayUI();
       renderCollection();
       renderBag();
       if (state.quickViewId) {
         const piece = CATALOG.find((c) => c.id === state.quickViewId);
-        if (piece) qvPrice.textContent = formatMoney(piece.priceNGN);
+        if (piece) document.getElementById('qv-price').textContent = formatMoney(piece.priceNGN);
       }
     });
   });
 
-  // Quick-View Modal
   function openQuickView(pieceId) {
     const piece = CATALOG.find((c) => c.id === pieceId);
     if (!piece) return;
     state.quickViewId = pieceId;
-    qvImg.src = piece.image;
-    qvImg.alt = piece.title;
-    qvTitle.textContent = piece.title;
-    qvPrice.textContent = formatMoney(piece.priceNGN);
-    qvDesc.textContent = piece.desc;
-    qvMaterial.textContent = piece.material;
-    qvOrigin.textContent = piece.origin;
-    qvCare.textContent = piece.care;
+    document.getElementById('qv-img').src = piece.image;
+    document.getElementById('qv-img').alt = piece.title;
+    document.getElementById('qv-title').textContent = piece.title;
+    document.getElementById('qv-price').textContent = formatMoney(piece.priceNGN);
+    document.getElementById('qv-desc').textContent = piece.desc;
+    document.getElementById('qv-material').textContent = piece.material;
+    document.getElementById('qv-origin').textContent = piece.origin;
+    document.getElementById('qv-care').textContent = piece.care;
     quickViewModal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -470,12 +691,12 @@
     document.body.style.overflow = '';
   }
 
-  qvClose.addEventListener('click', closeQuickView);
+  document.getElementById('qv-close').addEventListener('click', closeQuickView);
   quickViewModal.addEventListener('click', (e) => {
     if (e.target === quickViewModal) closeQuickView();
   });
 
-  qvAddBtn.addEventListener('click', () => {
+  document.getElementById('qv-add-btn').addEventListener('click', () => {
     const piece = CATALOG.find((c) => c.id === state.quickViewId);
     if (!piece) return;
     const selectedSize = document.querySelector('input[name="qv-size"]:checked')?.value || 'M';
@@ -484,21 +705,21 @@
     openBagDrawer();
   });
 
-  // Bag Management
   function addToBag(id, title, priceNGN, size, image) {
-    const existing = state.bag.find((entry) => entry.id === id && entry.size === size);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      state.bag.push({ id, title, priceNGN, size, image, qty: 1 });
-    }
+    const existing = state.bag.find((entry) => entry.id === id && entry.size === size && entry.priceNGN === priceNGN);
+    if (existing) existing.qty += 1;
+    else state.bag.push({ id, title, priceNGN, size, image, qty: 1 });
     saveBag();
     renderBag();
+    openBagBtn.classList.add('is-bumped');
+    setTimeout(() => openBagBtn.classList.remove('is-bumped'), 260);
   }
 
   function renderBag() {
-    const totalCount = state.bag.reduce((sum, entry) => sum + entry.qty, 0);
-    bagCountEl.textContent = String(totalCount);
+    bagCountEl.textContent = String(state.bag.reduce((s, e) => s + e.qty, 0));
+    const bagItemsEl = document.getElementById('bag-items');
+    const bagShippingEl = document.getElementById('bag-shipping');
+    const bagTotalEl = document.getElementById('bag-total');
 
     if (state.bag.length === 0) {
       bagItemsEl.innerHTML = '<p class="bag-empty">Your shopping bag is currently empty.</p>';
@@ -531,9 +752,8 @@
     bagItemsEl.querySelectorAll('[data-qty-action]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.idx);
-        if (btn.dataset.qtyAction === 'inc') {
-          state.bag[idx].qty += 1;
-        } else {
+        if (btn.dataset.qtyAction === 'inc') state.bag[idx].qty += 1;
+        else {
           state.bag[idx].qty -= 1;
           if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
         }
@@ -544,21 +764,20 @@
 
     bagItemsEl.querySelectorAll('[data-remove-idx]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.removeIdx);
-        state.bag.splice(idx, 1);
+        state.bag.splice(Number(btn.dataset.removeIdx), 1);
         saveBag();
         renderBag();
       });
     });
 
-    const subtotal = state.bag.reduce((sum, entry) => sum + entry.priceNGN * entry.qty, 0);
+    const subtotal = state.bag.reduce((s, e) => s + e.priceNGN * e.qty, 0);
     const shipping = SHIPPING_NGN[state.shippingTier];
     bagShippingEl.textContent = formatMoney(shipping);
     bagTotalEl.textContent = formatMoney(subtotal + shipping);
   }
 
   function openBagDrawer() {
-    checkoutStatus.textContent = '';
+    document.getElementById('checkout-status').textContent = '';
     bagDrawer.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -569,7 +788,7 @@
   }
 
   openBagBtn.addEventListener('click', openBagDrawer);
-  closeBagBtn.addEventListener('click', closeBagDrawer);
+  document.getElementById('close-bag-btn').addEventListener('click', closeBagDrawer);
   bagDrawer.addEventListener('click', (e) => {
     if (e.target === bagDrawer) closeBagDrawer();
   });
@@ -581,25 +800,27 @@
     });
   });
 
-  checkoutBtn.addEventListener('click', () => {
+  document.getElementById('checkout-btn').addEventListener('click', () => {
+    const status = document.getElementById('checkout-status');
     if (state.bag.length === 0) {
-      checkoutStatus.textContent = 'Add at least one piece to request dispatch.';
+      status.textContent = 'Add at least one piece to request dispatch.';
       return;
     }
     const ref = 'KOLA-' + Math.floor(100000 + Math.random() * 900000);
-    checkoutStatus.textContent = `Dispatch reservation ${ref} confirmed. Our Lagos and Paris client desk will follow up with tracking details.`;
+    status.textContent = `Dispatch reservation ${ref} confirmed. Our Lagos and Paris client desk will follow up with tracking details.`;
     state.bag = [];
     saveBag();
     renderBag();
   });
 
   // Mobile Menu & Newsletter
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
   mobileMenuBtn.addEventListener('click', () => {
-    const isHidden = mobileNavDrawer.hidden;
-    mobileNavDrawer.hidden = !isHidden;
-    mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    const open = mobileNavDrawer.hidden;
+    mobileNavDrawer.hidden = !open;
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
   });
-
   mobileNavDrawer.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       mobileNavDrawer.hidden = true;
@@ -626,77 +847,52 @@
     }
   });
 
-  // Single 60fps rAF Scroll Choreography Engine
-  let scrollTicking = false;
-  function updateOnScroll() {
-    scrollTicking = false;
+  // 60fps rAF Scroll Engine (Header + Orbital Hero Counter-Parallax + Sticky Disassembly)
+  const siteHeader = document.getElementById('site-header');
+  const heroStage = document.getElementById('hero-stage');
+  const heroCenterFigure = document.getElementById('hero-center-figure');
+  let ticking = false;
 
-    // Batch layout reads first
+  function onScroll() {
+    ticking = false;
     const scrollY = window.scrollY;
-    const viewportH = window.innerHeight;
-    const viewportW = window.innerWidth;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const heroRect = heroStage.getBoundingClientRect();
-    const disRect = disassemblySection.getBoundingClientRect();
-    const disHeight = disassemblySection.offsetHeight;
+    const vh = window.innerHeight;
+    const vw = window.innerWidth;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Header surface separation
     siteHeader.classList.toggle('is-scrolled', scrollY > 40);
+    if (reduced) return;
 
-    if (reducedMotion) return;
+    const heroRect = heroStage.getBoundingClientRect();
+    const heroP = Math.max(0, Math.min(1, -heroRect.top / Math.max(1, heroRect.height)));
+    heroWordEl.style.setProperty('--hero-word-y', `${(heroP * 68).toFixed(1)}px`);
+    heroCenterFigure.style.setProperty('--hero-fig-y', `${(heroP * -26).toFixed(1)}px`);
 
-    // Hero layered occlusion counter-parallax
-    const heroProgress = Math.max(0, Math.min(1, -heroRect.top / Math.max(1, heroRect.height)));
-    heroBackdropType.style.setProperty('--hero-type-y', `${(heroProgress * 64).toFixed(1)}px`);
-    heroVisualLayer.style.setProperty('--hero-img-y', `${(heroProgress * -28).toFixed(1)}px`);
-
-    // Desktop sticky disassembly glass-pane wipe
-    if (viewportW > 900) {
-      const travel = Math.max(1, disHeight - viewportH);
-      const progress = Math.max(0, Math.min(1, -disRect.top / travel));
-
-      // 3 transitions across 0..1 progress
-      const activeIdx = progress < 0.25 ? 0 : progress < 0.58 ? 1 : progress < 0.86 ? 2 : 3;
-      updateDisassemblyCopy(activeIdx);
-
-      let activeTransitionPct = -1;
-      stagePlates.forEach((plate, idx) => {
-        const start = idx / 3;
-        const end = (idx + 1) / 3;
-        const local = Math.max(0, Math.min(1, (progress - start) / (end - start)));
-        const rightInset = ((1 - local) * 100).toFixed(2);
-        plate.style.clipPath = `inset(0 0 0 ${rightInset}%)`;
-        if (local > 0.02 && local < 0.98) {
-          activeTransitionPct = local * 100;
-        }
-      });
-
-      if (glassPaneBar) {
-        if (activeTransitionPct >= 0) {
-          glassPaneBar.style.opacity = '1';
-          glassPaneBar.style.transform = `translate3d(${activeTransitionPct}%, 0, 0)`;
-        } else {
-          glassPaneBar.style.opacity = '0';
-        }
-      }
+    if (vw > 900) {
+      const disRect = disassemblySection.getBoundingClientRect();
+      const travel = Math.max(1, disassemblySection.offsetHeight - vh);
+      const p = Math.max(0, Math.min(1, -disRect.top / travel));
+      const stepIdx = p < 0.24 ? 0 : p < 0.52 ? 1 : p < 0.78 ? 2 : 3;
+      updateDisassemblyStep(stepIdx);
     }
   }
 
   window.addEventListener('scroll', () => {
-    if (!scrollTicking) {
-      scrollTicking = true;
-      requestAnimationFrame(updateOnScroll);
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
     }
   }, { passive: true });
 
   window.addEventListener('resize', () => {
-    updateRunwayUI();
-    updateOnScroll();
+    sizeHeroWord();
+    onScroll();
   }, { passive: true });
 
-  // Initialize
+  updateDisassemblyStep(0);
+  renderBundleDrawer();
   renderRunway();
   renderCollection();
   renderBag();
-  updateOnScroll();
+  onScroll();
 })();
