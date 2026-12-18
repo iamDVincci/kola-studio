@@ -2905,77 +2905,7 @@ body.rail-qv-open .rail-qv [data-in] {
 }
 
 /* =========================================================
-   SECTION 5: WOVEN HERITAGE CURSOR SPOTLIGHT
-   ========================================================= */
-.craft-section {
-  background: #12141A;
-  color: var(--ink-light);
-  padding: clamp(4.5rem, 8vw, 7rem) 0;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.craft-header {
-  max-width: 680px;
-  margin-bottom: 2.25rem;
-}
-
-.craft-header h2 {
-  margin-bottom: 0.85rem;
-}
-
-.craft-header p {
-  color: rgba(245, 243, 238, 0.78);
-}
-
-.spotlight-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  max-height: 72vh;
-  overflow: hidden;
-  cursor: crosshair;
-  touch-action: none;
-  user-select: none;
-  --mx: 42%;
-  --my: 48%;
-  --mr: 165px;
-}
-
-.spotlight-under,
-.spotlight-over {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.spotlight-over {
-  -webkit-mask-image: radial-gradient(circle var(--mr) at var(--mx) var(--my), transparent 0%, transparent 62%, black 100%);
-  mask-image: radial-gradient(circle var(--mr) at var(--mx) var(--my), transparent 0%, transparent 62%, black 100%);
-}
-
-.spotlight-controls {
-  margin-top: 1.25rem;
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.spotlight-controls label {
-  font-size: var(--text-sm);
-  color: rgba(245, 243, 238, 0.84);
-}
-
-.spotlight-controls input[type="range"] {
-  width: min(320px, 100%);
-  accent-color: #F4C95D;
-}
-
-/* =========================================================
-   SECTION 6: BALANCED COUTURE ARCHIVE
+   SECTION 5: BALANCED COUTURE ARCHIVE
    ========================================================= */
 .collection-section {
   padding: clamp(4.5rem, 8vw, 7.5rem) 0;

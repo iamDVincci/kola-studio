@@ -2862,31 +2862,7 @@
   }
   setTimeout(runRailIntro, 2400);
 
-  // 7. Section 5: Dual-Layer Woven Heritage Spotlight
-  const spotlightStage = document.getElementById('spotlight-stage');
-  const spotlightSlider = document.getElementById('spotlight-slider');
-  let spotlightRaf = null;
-
-  spotlightStage.addEventListener('pointermove', (e) => {
-    const rect = spotlightStage.getBoundingClientRect();
-    const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-    const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-    if (spotlightRaf) cancelAnimationFrame(spotlightRaf);
-    spotlightRaf = requestAnimationFrame(() => {
-      spotlightStage.style.setProperty('--mx', `${xPct.toFixed(2)}%`);
-      spotlightStage.style.setProperty('--my', `${yPct.toFixed(2)}%`);
-      spotlightStage.style.setProperty('--mr', '165px');
-    });
-  });
-
-  spotlightSlider.addEventListener('input', (e) => {
-    const val = Number(e.target.value);
-    spotlightStage.style.setProperty('--mx', `${val}%`);
-    spotlightStage.style.setProperty('--my', '50%');
-    spotlightStage.style.setProperty('--mr', `${110 + val * 1.4}px`);
-  });
-
-  // 8. Section 6: Balanced Couture Archive + Quick-View Modal
+  // 7. Section 5: Balanced Couture Archive + Quick-View Modal
   const collectionGrid = document.getElementById('collection-grid');
   const quickViewModal = document.getElementById('quickview-modal');
 
